@@ -1,0 +1,2569 @@
+<!DOCTYPE html>
+<html lang="ja" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>設備更新・修理 vs 買い替え 損益分岐計算機 v2 | 無料で即比較・登録不要</title>
+  <meta name="description" content="機械・空調・冷蔵庫・社用車などの修理と買い替えで、何年何ヶ月で元が取れるかをブラウザ上で無料計算できる損益分岐点比較ツールです。登録不要で印刷用A4稟議シート出力や多言語表示に対応しています。">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8713063737815422" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #d8e1ec;
+      --text: #1e293b;
+      --text-muted: #526277;
+      --primary: #0f4c81;
+      --primary-hover: #0b3a63;
+      --plan-a: #d97706;
+      --plan-a-bg: #fffbeb;
+      --plan-a-border: #fde68a;
+      --plan-b: #059669;
+      --plan-b-bg: #ecfdf5;
+      --plan-b-border: #a7f3d0;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif;
+      line-height: 1.6;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 12px 14px 40px;
+    }
+
+    /* Header */
+    .app-header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-block h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      line-height: 1.35;
+      color: var(--primary);
+    }
+
+    .brand-subtitle {
+      margin: 4px 0 0;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .lang-select {
+      font-size: 16px;
+      padding: 7px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface-alt);
+      color: var(--text);
+      max-width: 100%;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+      text-decoration: none;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+
+    .btn-outline {
+      background: var(--surface);
+      border-color: var(--border);
+      color: var(--text);
+    }
+    .btn-outline:hover { background: var(--surface-alt); }
+
+    .btn-danger-outline {
+      background: var(--surface);
+      border-color: #fecaca;
+      color: var(--danger);
+    }
+    .btn-danger-outline:hover { background: var(--danger-bg); }
+
+    .btn-share {
+      background: #0284c7;
+      color: #fff;
+    }
+    .btn-share:hover { background: #0369a1; }
+
+    .btn-sm {
+      padding: 7px 11px;
+      font-size: 0.85rem;
+    }
+
+    /* AdSense wrapper: no min-height, display block */
+    .ad-slot {
+      width: 100%;
+      margin: 14px 0;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    /* Cards & Sections */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .card-title {
+      margin: 0 0 12px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Presets */
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .preset-btn {
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 7px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .preset-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: #eff6ff;
+    }
+
+    /* Undo Bar */
+    .undo-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #1e293b;
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      font-size: 0.9rem;
+    }
+    .undo-bar.show {
+      display: flex;
+    }
+
+    /* Form Controls (16px minimum for iPhone Safari auto-zoom prevention) */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .form-grid-3 {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field-full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .field-hint {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      max-width: 100%;
+      font-size: 16px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--text);
+      font-family: inherit;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 58px;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.14);
+    }
+
+    /* Plan A & B Cards */
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .plan-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .plan-card.plan-a {
+      border-color: var(--plan-a-border);
+      background: linear-gradient(180deg, var(--plan-a-bg) 0%, #fff 56px);
+    }
+
+    .plan-card.plan-b {
+      border-color: var(--plan-b-border);
+      background: linear-gradient(180deg, var(--plan-b-bg) 0%, #fff 56px);
+    }
+
+    .plan-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 14px;
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .plan-badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      color: #fff;
+    }
+    .plan-a .plan-badge { background: var(--plan-a); }
+    .plan-b .plan-badge { background: var(--plan-b); }
+
+    .plan-fields {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    /* Action Bar */
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+      align-items: center;
+    }
+
+    /* Result Section */
+    .print-header-meta {
+      display: none;
+      border-bottom: 2px solid #1e293b;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+      font-size: 0.9rem;
+    }
+
+    .verdict-box {
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      border: 2px solid var(--border);
+      background: var(--surface-alt);
+    }
+
+    .verdict-box.win-b {
+      background: var(--plan-b-bg);
+      border-color: var(--plan-b);
+    }
+
+    .verdict-box.win-a {
+      background: var(--plan-a-bg);
+      border-color: var(--plan-a);
+    }
+
+    .verdict-box.win-tie {
+      background: #eff6ff;
+      border-color: var(--primary);
+    }
+
+    .verdict-main {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .verdict-badge {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .verdict-monthly {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .breakeven-line {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 6px 0 0;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .kpi-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .kpi-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .kpi-value {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .chart-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 8px;
+    }
+
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      justify-content: center;
+      font-size: 0.85rem;
+      margin-bottom: 6px;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    .chart-note {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin: 4px 0 14px;
+      text-align: right;
+    }
+
+    .print-memo-box {
+      display: none;
+      margin-top: 12px;
+      padding: 10px 12px;
+      border: 1px solid #94a3b8;
+      border-radius: 8px;
+      background: #f8fafc;
+      font-size: 0.9rem;
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin-bottom: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      min-width: 520px;
+    }
+
+    th, td {
+      padding: 9px 10px;
+      border: 1px solid var(--border);
+      text-align: right;
+    }
+
+    th {
+      background: var(--surface-alt);
+      font-weight: 700;
+      text-align: center;
+      color: var(--text);
+    }
+
+    td:first-child, td:last-child {
+      text-align: center;
+    }
+
+    .winner-pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .winner-pill.a { background: var(--plan-a-bg); color: #92400e; border: 1px solid var(--plan-a-border); }
+    .winner-pill.b { background: var(--plan-b-bg); color: #065f46; border: 1px solid var(--plan-b-border); }
+    .winner-pill.tie { background: #eff6ff; color: var(--primary); border: 1px solid #bfdbfe; }
+
+    /* Disclaimer & Hints */
+    .disclaimer-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--text-muted);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 12px;
+    }
+
+    .bookmark-hint {
+      text-align: center;
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      margin: 10px 0 0;
+    }
+
+    /* Saved Patterns */
+    .save-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .save-row input {
+      flex: 1 1 220px;
+    }
+
+    .saved-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .saved-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface-alt);
+    }
+
+    .saved-info {
+      font-size: 0.9rem;
+    }
+    .saved-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* Guide & FAQ */
+    .guide-section h2 {
+      font-size: 1.15rem;
+      color: var(--primary);
+      margin: 0 0 10px;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 6px;
+    }
+    .guide-section h3 {
+      font-size: 1rem;
+      margin: 16px 0 6px;
+      color: var(--text);
+    }
+    .guide-section p, .guide-section li {
+      font-size: 0.93rem;
+      color: #334155;
+      margin: 0 0 8px;
+    }
+    .guide-section ul {
+      padding-left: 20px;
+      margin: 6px 0 12px;
+    }
+
+    .faq-item {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 11px 13px;
+      margin-bottom: 10px;
+      background: var(--surface-alt);
+    }
+    .faq-q {
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+      font-size: 0.94rem;
+    }
+    .faq-a {
+      color: #334155;
+      font-size: 0.9rem;
+      margin: 0;
+    }
+
+    /* Footer */
+    .app-footer {
+      text-align: center;
+      padding: 18px 12px 10px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 10px;
+    }
+    .footer-links a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+      z-index: 9999;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .toast.show {
+      opacity: 1;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .plans-grid,
+      .form-grid,
+      .form-grid-3,
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+      .header-top {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .header-controls {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .brand-block h1 {
+        font-size: 1.12rem;
+      }
+    }
+
+    /* Print Layout (A4 clean approval sheet) */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm;
+      }
+      body {
+        background: #fff !important;
+        color: #000 !important;
+      }
+      .app-header,
+      .ad-slot,
+      .no-print,
+      .preset-card,
+      .input-section,
+      .plans-grid,
+      .action-bar,
+      .saved-card,
+      .guide-section,
+      .app-footer,
+      .undo-bar,
+      .toast,
+      .bookmark-hint {
+        display: none !important;
+      }
+      .container {
+        max-width: 100%;
+        padding: 0;
+      }
+      .card {
+        border: none;
+        box-shadow: none;
+        padding: 0;
+      }
+      .print-header-meta {
+        display: block !important;
+      }
+      .print-memo-box {
+        display: block !important;
+      }
+      .verdict-box {
+        border: 2px solid #000 !important;
+        background: #f8fafc !important;
+      }
+      .chart-wrap {
+        border: 1px solid #94a3b8;
+        page-break-inside: avoid;
+      }
+      table {
+        font-size: 0.82rem;
+        min-width: 0;
+      }
+      th, td {
+        border-color: #64748b;
+        padding: 6px 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-top">
+        <div class="brand-block">
+          <h1 data-i18n="app_title">設備更新・修理 vs 買い替え 損益分岐計算機 v2</h1>
+          <p class="brand-subtitle" data-i18n="app_subtitle">機械・空調・社用車などの修理延命と新品購入を登録不要で即座に比較</p>
+        </div>
+        <div class="header-controls">
+          <select id="langSelect" class="lang-select" aria-label="Language">
+            <option value="AUTO" data-i18n="lang_auto">AUTO (自動判定)</option>
+            <option value="ja">日本語</option>
+            <option value="en">English</option>
+            <option value="zh">简体中文</option>
+            <option value="ko">한국어</option>
+            <option value="es">Español</option>
+            <option value="pt">Português</option>
+            <option value="fr">Français</option>
+            <option value="de">Deutsch</option>
+          </select>
+          <button type="button" class="btn btn-share btn-sm" id="shareHeaderBtn" data-i18n="btn_share">このツールを紹介する</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Top AdSense Unit -->
+    <div class="ad-slot no-print">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-8713063737815422"
+           data-ad-slot="6346072913"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+
+    <main>
+      <!-- Undo Bar -->
+      <div id="undoBar" class="undo-bar no-print" role="status" aria-live="polite">
+        <span data-i18n="undo_msg">入力内容をクリアしました。</span>
+        <button type="button" class="btn btn-outline btn-sm" id="undoBtn" data-i18n="btn_undo">元に戻す</button>
+      </div>
+
+      <!-- One-tap Presets -->
+      <section class="card preset-card no-print">
+        <h2 class="card-title" data-i18n="preset_title">⚡ ワンタップ・プリセット（サンプル数値で試す）</h2>
+        <div class="preset-row">
+          <button type="button" class="preset-btn" data-preset="factory_ac" data-i18n="preset_factory_ac">工場の空調</button>
+          <button type="button" class="preset-btn" data-preset="commercial_fridge" data-i18n="preset_commercial_fridge">業務用冷蔵庫</button>
+          <button type="button" class="preset-btn" data-preset="machine_tool" data-i18n="preset_machine_tool">加工機</button>
+          <button type="button" class="preset-btn" data-preset="company_car" data-i18n="preset_company_car">社用車</button>
+          <button type="button" class="preset-btn" data-preset="clinic_water" data-i18n="preset_clinic_water">店舗・クリニック給湯器/機器</button>
+          <button type="button" class="preset-btn" data-preset="home_ac" data-i18n="preset_home_ac">家庭用エアコン・エコキュート</button>
+        </div>
+      </section>
+
+      <!-- Common Settings -->
+      <section class="card input-section no-print">
+        <h2 class="card-title" data-i18n="common_title">📋 基本設定・比較条件</h2>
+        <div class="form-grid-3">
+          <div class="field">
+            <label for="itemName" data-i18n="label_item_name">比較対象メモ / 機器名（任意）</label>
+            <input type="text" id="itemName" data-i18n-placeholder="ph_item_name" placeholder="例：第2工場 パッケージエアコン">
+          </div>
+          <div class="field">
+            <label for="years" data-i18n="label_years">比較期間（年数：1〜15年）</label>
+            <input type="number" id="years" min="1" max="15" step="1" value="5">
+          </div>
+          <div class="field">
+            <label for="currency" data-i18n="label_currency">通貨表記</label>
+            <select id="currency">
+              <option value="NONE" data-i18n="curr_none">記号なし</option>
+              <option value="JPY" selected>JPY (¥)</option>
+              <option value="USD">USD ($)</option>
+              <option value="EUR">EUR (€)</option>
+              <option value="CNY">CNY (¥)</option>
+            </select>
+          </div>
+          <div class="field field-full">
+            <label for="decisionMemo" data-i18n="label_decision_memo">稟議・判断メモ（印刷・PDF出力に反映、任意）</label>
+            <textarea id="decisionMemo" rows="2" data-i18n-placeholder="ph_decision_memo" placeholder="例：※部品供給終了のため買い替え推奨 / 次期大規模修繕までのつなぎ"></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- Plan A vs Plan B -->
+      <div class="plans-grid no-print">
+        <!-- Plan A: Repair -->
+        <section class="plan-card plan-a">
+          <h2 class="plan-header">
+            <span class="plan-badge" data-i18n="badge_a">A案</span>
+            <span data-i18n="plan_a_title">修理して延命</span>
+          </h2>
+          <div class="plan-fields">
+            <div class="field">
+              <label for="aRepairCost" data-i18n="label_a_repair">今回の修理費</label>
+              <input type="number" id="aRepairCost" min="0" step="any" value="180000">
+            </div>
+            <div class="field">
+              <label for="aDowntimeCost" data-i18n="label_a_downtime">修理中の稼働停止損失 / 代替機レンタル費（任意）</label>
+              <input type="number" id="aDowntimeCost" min="0" step="any" value="0">
+            </div>
+            <div class="field">
+              <label for="aAnnualCost" data-i18n="label_a_annual">年間の維持・保守・電気/燃料費</label>
+              <input type="number" id="aAnnualCost" min="0" step="any" value="240000">
+            </div>
+            <div class="field">
+              <label for="aExtraRepair" data-i18n="label_a_extra">想定の追加修理費（年平均・任意）</label>
+              <input type="number" id="aExtraRepair" min="0" step="any" value="50000">
+            </div>
+            <div class="field">
+              <label for="aSalvage" data-i18n="label_a_salvage">比較期間後の残存価値 / 売却額（任意）</label>
+              <input type="number" id="aSalvage" min="0" step="any" value="0">
+            </div>
+          </div>
+        </section>
+
+        <!-- Plan B: Replace -->
+        <section class="plan-card plan-b">
+          <h2 class="plan-header">
+            <span class="plan-badge" data-i18n="badge_b">B案</span>
+            <span data-i18n="plan_b_title">新品に買い替え</span>
+          </h2>
+          <div class="plan-fields">
+            <div class="field">
+              <label for="bBuyCost" data-i18n="label_b_buy">新品の購入費（設置・工事費込み）</label>
+              <input type="number" id="bBuyCost" min="0" step="any" value="650000">
+            </div>
+            <div class="field">
+              <label for="bDisposalCost" data-i18n="label_b_disposal">旧機器の撤去・処分費（任意）</label>
+              <input type="number" id="bDisposalCost" min="0" step="any" value="30000">
+            </div>
+            <div class="field">
+              <label for="bDiscount" data-i18n="label_b_discount">値引き・補助金・旧機器の下取り額（任意）</label>
+              <input type="number" id="bDiscount" min="0" step="any" value="50000">
+            </div>
+            <div class="field">
+              <label for="bAnnualCost" data-i18n="label_b_annual">年間の維持・保守・電気/燃料費（省エネ効果反映）</label>
+              <input type="number" id="bAnnualCost" min="0" step="any" value="150000">
+            </div>
+            <div class="field">
+              <label for="bSalvage" data-i18n="label_b_salvage">比較期間後の残存価値 / 売却額（任意）</label>
+              <input type="number" id="bSalvage" min="0" step="any" value="80000">
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="card no-print" style="padding: 12px 16px;">
+        <div class="action-bar" style="margin-top: 0;">
+          <button type="button" class="btn btn-primary" id="sampleBtn" data-i18n="btn_sample">サンプルデータ読込</button>
+          <button type="button" class="btn btn-outline" id="printBtn" data-i18n="btn_print">印刷・PDF出力（A4）</button>
+          <button type="button" class="btn btn-outline" id="copyBtn" data-i18n="btn_copy">結果テキストをコピー</button>
+          <button type="button" class="btn btn-danger-outline" id="clearBtn" data-i18n="btn_clear">入力クリア</button>
+        </div>
+      </div>
+
+      <!-- Calculation Result Section (Printable A4 Area) -->
+      <section class="card" id="resultSection">
+        <div class="print-header-meta">
+          <div style="display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+            <strong id="printTitle">設備更新・修理 vs 買い替え 比較シート</strong>
+            <span id="printDate"></span>
+          </div>
+          <div id="printItemName" style="margin-top:4px; font-weight:600;"></div>
+        </div>
+
+        <h2 class="card-title no-print" data-i18n="result_title">📊 比較判定・損益分岐点</h2>
+
+        <div id="verdictBox" class="verdict-box">
+          <div class="verdict-main">
+            <span id="verdictBadge" class="verdict-badge">-</span>
+            <span id="verdictMonthly" class="verdict-monthly"></span>
+          </div>
+          <p id="breakevenText" class="breakeven-line"></p>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-box">
+            <div class="kpi-label" data-i18n="kpi_a_total">A案（修理延命）総コスト</div>
+            <div class="kpi-value" id="kpiATotal">-</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label" data-i18n="kpi_b_total">B案（買い替え）総コスト</div>
+            <div class="kpi-value" id="kpiBTotal">-</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label" data-i18n="kpi_diff">比較期間の総差額</div>
+            <div class="kpi-value" id="kpiDiff">-</div>
+          </div>
+        </div>
+
+        <!-- SVG Chart -->
+        <div class="chart-wrap">
+          <div class="chart-legend">
+            <span class="legend-item">
+              <span class="legend-dot" style="background: var(--plan-a);"></span>
+              <span data-i18n="legend_a">A案：修理して延命</span>
+            </span>
+            <span class="legend-item">
+              <span class="legend-dot" style="background: var(--plan-b);"></span>
+              <span data-i18n="legend_b">B案：新品に買い替え</span>
+            </span>
+          </div>
+          <svg id="costChart" viewBox="0 0 680 280" width="100%" height="auto" role="img" aria-label="Cumulative cost comparison chart"></svg>
+        </div>
+        <p class="chart-note" data-i18n="salvage_note">※最終年に残存価値・売却見込額を控除して算出しています。</p>
+
+        <!-- Yearly Comparison Table -->
+        <div class="table-wrap">
+          <table id="compareTable">
+            <thead>
+              <tr>
+                <th data-i18n="th_year">年数</th>
+                <th data-i18n="th_plan_a">A案 累積コスト</th>
+                <th data-i18n="th_plan_b">B案 累積コスト</th>
+                <th data-i18n="th_diff">差額 (A - B)</th>
+                <th data-i18n="th_winner">有利な案</th>
+              </tr>
+            </thead>
+            <tbody id="compareTableBody"></tbody>
+          </table>
+        </div>
+
+        <!-- Print Memo Box -->
+        <div id="printMemoBox" class="print-memo-box">
+          <strong data-i18n="label_print_memo">稟議・判断メモ：</strong>
+          <span id="printMemoText"></span>
+        </div>
+
+        <!-- Result Actions (Share) -->
+        <div class="action-bar no-print" style="justify-content: flex-start; margin-top: 14px;">
+          <button type="button" class="btn btn-share" id="shareResultBtn" data-i18n="btn_share_result">同じ悩みを持つ人にこのツールを紹介する</button>
+        </div>
+
+        <!-- Disclaimer -->
+        <div class="disclaimer-box" data-i18n="disclaimer_text">
+          免責事項：本ツールで算出される累積コスト・差額・月額換算額・損益分岐点は、入力された数値に基づく計算上の目安です。税金・減価償却・実際の故障リスク・電気代や燃料単価の変動等は考慮されておりません。最終的な設備更新・購入判断の正確性を運営者は保証せず、本ツールの利用に伴う損害やトラブルの責任はユーザー自身に帰属します。
+        </div>
+
+        <p class="bookmark-hint no-print" data-i18n="bookmark_hint">💡 次回すぐ開けるように、ブラウザのブックマーク登録やホーム画面追加をおすすめします。</p>
+      </section>
+
+      <!-- Bottom AdSense Unit -->
+      <div class="ad-slot no-print">
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-8713063737815422"
+             data-ad-slot="8178029333"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      </div>
+
+      <!-- Saved Patterns (LocalStorage) -->
+      <section class="card saved-card no-print">
+        <h2 class="card-title" data-i18n="saved_title">💾 比較パターンの保存・呼び出し（ブラウザ内保存）</h2>
+        <div class="save-row">
+          <input type="text" id="saveNameInput" data-i18n-placeholder="ph_save_name" placeholder="保存名（例：工場空調2026案）">
+          <button type="button" class="btn btn-primary" id="savePatternBtn" data-i18n="btn_save_pattern">現在の内容を保存</button>
+        </div>
+        <div id="savedList" class="saved-list"></div>
+      </section>
+
+      <!-- SEO Guide & FAQ Section -->
+      <section class="card guide-section no-print">
+        <h2 data-i18n="guide_h2">修理か買い替えか？設備更新の損益分岐点を正しく判断するポイント</h2>
+        <p data-i18n="guide_p1">工場や店舗、クリニック、不動産管理の現場では、エアコン・業務用冷蔵庫・加工機・給湯器・社用車などが故障するたびに「今回は修理して使い続けるべきか、それとも新品に買い替えるべきか」という判断が求められます。本ツールは、登録不要でブラウザ上から即座に比較シミュレーションができる無料の損益分岐点計算ツールです。</p>
+
+        <h3 data-i18n="guide_h3_1">1. 目先の修理費だけでなく「稼働停止損失」と「維持費」を含める</h3>
+        <p data-i18n="guide_p2">修理案（A案）を安く見積もってしまう最大の原因は、今回の修理費だけを見てしまう点です。修理中に業務が止まることで生じる稼働停止損失や代替機のレンタル費用、さらに経年劣化に伴う毎年の追加修理費を加味することで、現実的なトータルコストが見えてきます。</p>
+
+        <h3 data-i18n="guide_h3_2">2. 買い替え案（B案）の「撤去費・補助金・省エネ効果」を反映する</h3>
+        <p data-i18n="guide_p3">新品への買い替えでは、購入価格・設置工事費に加えて旧機器の撤去・処分費がかかります。一方で、省エネ機器への更新による電気代・燃料費の削減、補助金・値引き・下取り額、そして比較期間後の残存価値（売却見込額）を差し引くことで、何年・何ヶ月で元が取れるか（損益分岐点）を正確に把握できます。</p>
+
+        <h3 data-i18n="guide_h3_3">3. ツールの使い方とA4稟議シート出力</h3>
+        <ul>
+          <li data-i18n="guide_li1">まずは上部のプリセット（工場の空調・業務用冷蔵庫・加工機・社用車・給湯器・家庭用エアコンなど）を押すと、目安数値が自動入力されます。</li>
+          <li data-i18n="guide_li2">見積書に合わせて各数値を書き換えると、リアルタイムで損益分岐点・月額換算の差額・折れ線グラフ・年別比較表が更新されます。</li>
+          <li data-i18n="guide_li3">「印刷・PDF出力」ボタンを押せば、広告や入力ボタンを非表示にしたA4稟議・比較シート形式で出力でき、社内承認やオーナーへの説明資料としてそのまま活用できます。</li>
+        </ul>
+
+        <h2 data-i18n="faq_h2" style="margin-top:20px;">よくある質問（FAQ）</h2>
+        <div class="faq-item">
+          <div class="faq-q" data-i18n="faq_q1">Q. 入力した金額やメモは外部サーバーに送信されますか？</div>
+          <p class="faq-a" data-i18n="faq_a1">いいえ。入力データや保存したパターンはすべてお使いのブラウザ内（LocalStorage）にのみ保存され、開発者サーバー等へ送信されることはありません。</p>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" data-i18n="faq_q2">Q. 損益分岐点が「比較期間内は修理が有利」と表示されるのはなぜですか？</div>
+          <p class="faq-a" data-i18n="faq_a2">設定した比較期間（例：5年）のあいだに、買い替え案の累積コストが修理案を下回らない場合、初期投資の回収が期間内に間に合わないためそのように表示されます。比較年数を延ばすと逆転時期を確認できます。</p>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" data-i18n="faq_q3">Q. 家庭用エアコンやエコキュート、社用車の買い替え計算にも使えますか？</div>
+          <p class="faq-a" data-i18n="faq_a3">はい。プリセットに「家庭用エアコン・エコキュート」や「社用車」を用意しているため、個人宅の家電修理・買い替え比較から法人車両の更新検討まで幅広く利用できます。</p>
+        </div>
+      </section>
+    </main>
+<!-- Footer -->
+    <footer class="app-footer no-print">
+      <div class="footer-links">
+        <a href="./index.html" data-i18n="top_link">トップ</a>
+        <a href="./about.html" data-i18n="about_link">運営者情報・このサイトについて</a>
+        <a href="./privacy.html" data-i18n="privacy_link">プライバシーポリシー</a>
+      </div>
+      <div data-i18n="footer_copy">© 2026 Repair vs Replace Break-Even Calc Lite</div>
+    </footer>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function() {
+      "use strict";
+
+      const STORAGE_KEY_STATE = "rvr_v2_state";
+      const STORAGE_KEY_SAVED = "rvr_v2_saved_patterns";
+      const STORAGE_KEY_LANG = "rvr_v2_lang";
+      const SUPPORTED_LANGS = ["ja", "en", "zh", "ko", "es", "pt", "fr", "de"];
+
+      const translations = {
+        ja: {
+          page_title: "設備更新・修理 vs 買い替え 損益分岐計算機 v2 | 無料で即比較・登録不要",
+          meta_desc: "機械・空調・冷蔵庫・社用車などの修理と買い替えで、何年何ヶ月で元が取れるかをブラウザ上で無料計算できる損益分岐点比較ツールです。登録不要で印刷用A4稟議シート出力や多言語表示に対応しています。",
+          app_title: "設備更新・修理 vs 買い替え 損益分岐計算機 v2",
+          app_subtitle: "機械・空調・社用車などの修理延命と新品購入を登録不要で即座に比較",
+          lang_auto: "AUTO (自動判定)",
+          btn_share: "このツールを紹介する",
+          btn_share_result: "同じ悩みを持つ人にこのツールを紹介する",
+          undo_msg: "入力内容をクリアしました。",
+          btn_undo: "元に戻す",
+          preset_title: "⚡ ワンタップ・プリセット（サンプル数値で試す）",
+          preset_factory_ac: "工場の空調",
+          preset_commercial_fridge: "業務用冷蔵庫",
+          preset_machine_tool: "加工機",
+          preset_company_car: "社用車",
+          preset_clinic_water: "店舗・クリニック給湯器/機器",
+          preset_home_ac: "家庭用エアコン・エコキュート",
+          common_title: "📋 基本設定・比較条件",
+          label_item_name: "比較対象メモ / 機器名（任意）",
+          ph_item_name: "例：第2工場 パッケージエアコン",
+          label_years: "比較期間（年数：1〜15年）",
+          label_currency: "通貨表記",
+          curr_none: "記号なし",
+          label_decision_memo: "稟議・判断メモ（印刷・PDF出力に反映、任意）",
+          ph_decision_memo: "例：※部品供給終了のため買い替え推奨 / 次期大規模修繕までのつなぎ",
+          badge_a: "A案",
+          plan_a_title: "修理して延命",
+          label_a_repair: "今回の修理費",
+          label_a_downtime: "修理中の稼働停止損失 / 代替機レンタル費（任意）",
+          label_a_annual: "年間の維持・保守・電気/燃料費",
+          label_a_extra: "想定の追加修理費（年平均・任意）",
+          label_a_salvage: "比較期間後の残存価値 / 売却額（任意）",
+          badge_b: "B案",
+          plan_b_title: "新品に買い替え",
+          label_b_buy: "新品の購入費（設置・工事費込み）",
+          label_b_disposal: "旧機器の撤去・処分費（任意）",
+          label_b_discount: "値引き・補助金・旧機器の下取り額（任意）",
+          label_b_annual: "年間の維持・保守・電気/燃料費（省エネ効果反映）",
+          label_b_salvage: "比較期間後の残存価値 / 売却額（任意）",
+          btn_sample: "サンプルデータ読込",
+          btn_print: "印刷・PDF出力（A4）",
+          btn_copy: "結果テキストをコピー",
+          btn_clear: "入力クリア",
+          result_title: "📊 比較判定・損益分岐点",
+          print_sheet_title: "設備更新・修理 vs 買い替え 比較シート",
+          print_date_label: "作成日：",
+          print_item_label: "対象機器：",
+          kpi_a_total: "A案（修理延命）総コスト",
+          kpi_b_total: "B案（買い替え）総コスト",
+          kpi_diff: "比較期間の総差額",
+          legend_a: "A案：修理して延命",
+          legend_b: "B案：新品に買い替え",
+          salvage_note: "※最終年に残存価値・売却見込額を控除して算出しています。",
+          th_year: "年数",
+          th_plan_a: "A案 累積コスト",
+          th_plan_b: "B案 累積コスト",
+          th_diff: "差額 (A - B)",
+          th_winner: "有利な案",
+          year_unit: "{y}年目",
+          win_a_pill: "A案有利",
+          win_b_pill: "B案有利",
+          win_tie_pill: "同額",
+          verdict_b_win: "買い替えがお得（差額 {diff}）",
+          verdict_a_win: "修理延命がお得（差額 {diff}）",
+          verdict_tie: "比較期間では同額（差額 0）",
+          verdict_monthly: "（月あたり約 {monthly} お得）",
+          breakeven_immediate: "損益分岐点：初月（導入時点）から買い替えが有利です",
+          breakeven_at: "損益分岐点（元が取れる時期）：約 {y}年 {m}ヶ月（{totalM}ヶ月目）で買い替えが逆転",
+          breakeven_none: "損益分岐点：比較期間（{years}年）内は修理が有利です",
+          label_print_memo: "稟議・判断メモ：",
+          disclaimer_text: "免責事項：本ツールで算出される累積コスト・差額・月額換算額・損益分岐点は、入力された数値に基づく計算上の目安です。税金・減価償却・実際の故障リスク・電気代や燃料単価の変動等は考慮されておりません。最終的な設備更新・購入判断の正確性を運営者は保証せず、本ツールの利用に伴う損害やトラブルの責任はユーザー自身に帰属します。",
+          bookmark_hint: "💡 次回すぐ開けるように、ブラウザのブックマーク登録やホーム画面追加をおすすめします。",
+          saved_title: "💾 比較パターンの保存・呼び出し（ブラウザ内保存）",
+          ph_save_name: "保存名（例：工場空調2026案）",
+          btn_save_pattern: "現在の内容を保存",
+          saved_empty: "保存されたパターンはまだありません。",
+          btn_load: "呼出",
+          btn_delete: "削除",
+          toast_saved: "パターンを保存しました。",
+          toast_loaded: "保存パターンを読み込みました。",
+          toast_deleted: "パターンを削除しました。",
+          toast_copied: "結果テキストをコピーしました。",
+          toast_shared: "共有リンクをコピーしました。",
+          toast_cleared: "入力内容をクリアしました。",
+          toast_restored: "直前の入力内容に戻しました。",
+          toast_preset: "プリセット数値を反映しました。",
+          toast_need_name: "保存名を入力してください。",
+          share_title: "設備更新・修理 vs 買い替え 損益分岐計算機 v2",
+          share_text: "設備や機械の「修理して延命」と「新品に買い替え」、何年何ヶ月で元が取れるか無料で即比較できる計算ツールです。",
+          copy_header: "【設備更新・修理 vs 買い替え 比較結果】",
+          copy_item: "対象機器：{v}",
+          copy_period: "比較期間：{y}年",
+          copy_a: "A案（修理延命）総コスト：{v}",
+          copy_b: "B案（買い替え）総コスト：{v}",
+          copy_verdict: "判定：{v}",
+          copy_breakeven: "{v}",
+          copy_memo: "稟議・判断メモ：{v}",
+          guide_h2: "修理か買い替えか？設備更新の損益分岐点を正しく判断するポイント",
+          guide_p1: "工場や店舗、クリニック、不動産管理の現場では、エアコン・業務用冷蔵庫・加工機・給湯器・社用車などが故障するたびに「今回は修理して使い続けるべきか、それとも新品に買い替えるべきか」という判断が求められます。本ツールは、登録不要でブラウザ上から即座に比較シミュレーションができる無料の損益分岐点計算ツールです。",
+          guide_h3_1: "1. 目先の修理費だけでなく「稼働停止損失」と「維持費」を含める",
+          guide_p2: "修理案（A案）を安く見積もってしまう最大の原因は、今回の修理費だけを見てしまう点です。修理中に業務が止まることで生じる稼働停止損失や代替機のレンタル費用、さらに経年劣化に伴う毎年の追加修理費を加味することで、現実的なトータルコストが見えてきます。",
+          guide_h3_2: "2. 買い替え案（B案）の「撤去費・補助金・省エネ効果」を反映する",
+          guide_p3: "新品への買い替えでは、購入価格・設置工事費に加えて旧機器の撤去・処分費がかかります。一方で、省エネ機器への更新による電気代・燃料費の削減、補助金・値引き・下取り額、そして比較期間後の残存価値（売却見込額）を差し引くことで、何年・何ヶ月で元が取れるか（損益分岐点）を正確に把握できます。",
+          guide_h3_3: "3. ツールの使い方とA4稟議シート出力",
+          guide_li1: "まずは上部のプリセット（工場の空調・業務用冷蔵庫・加工機・社用車・給湯器・家庭用エアコンなど）を押すと、目安数値が自動入力されます。",
+          guide_li2: "見積書に合わせて各数値を書き換えると、リアルタイムで損益分岐点・月額換算の差額・折れ線グラフ・年別比較表が更新されます。",
+          guide_li3: "「印刷・PDF出力」ボタンを押せば、広告や入力ボタンを非表示にしたA4稟議・比較シート形式で出力でき、社内承認やオーナーへの説明資料としてそのまま活用できます。",
+          faq_h2: "よくある質問（FAQ）",
+          faq_q1: "Q. 入力した金額やメモは外部サーバーに送信されますか？",
+          faq_a1: "いいえ。入力データや保存したパターンはすべてお使いのブラウザ内（LocalStorage）にのみ保存され、開発者サーバー等へ送信されることはありません。",
+          faq_q2: "Q. 損益分岐点が「比較期間内は修理が有利」と表示されるのはなぜですか？",
+          faq_a2: "設定した比較期間（例：5年）のあいだに、買い替え案の累積コストが修理案を下回らない場合、初期投資の回収が期間内に間に合わないためそのように表示されます。比較年数を延ばすと逆転時期を確認できます。",
+          faq_q3: "Q. 家庭用エアコンやエコキュート、社用車の買い替え計算にも使えますか？",
+          faq_a3: "はい。プリセットに「家庭用エアコン・エコキュート」や「社用車」を用意しているため、個人宅の家電修理・買い替え比較から法人車両の更新検討まで幅広く利用できます。",
+          top_link: "トップ",
+          about_link: "運営者情報・このサイトについて",
+          privacy_link: "プライバシーポリシー",
+          footer_copy: "© 2026 設備更新・修理 vs 買い替え 損益分岐計算機 v2"
+        },
+        en: {
+          page_title: "Repair vs Replace Break-Even Calc Lite | Free Equipment Cost Comparison",
+          meta_desc: "Free online repair vs replace calculator with no signup required. Compare machine, appliance, HVAC, and fleet vehicle repair or buy new costs and find the exact break-even point with printable A4 reports.",
+          app_title: "Repair vs Replace Break-Even Calc Lite",
+          app_subtitle: "Compare repairing existing equipment vs buying new in seconds—free & no signup",
+          lang_auto: "AUTO (Detect)",
+          btn_share: "Share Tool",
+          btn_share_result: "Share this tool with someone who needs it",
+          undo_msg: "Inputs cleared.",
+          btn_undo: "Undo",
+          preset_title: "⚡ One-Tap Presets (Try Sample Numbers)",
+          preset_factory_ac: "Factory HVAC",
+          preset_commercial_fridge: "Commercial Fridge",
+          preset_machine_tool: "Machine Tool",
+          preset_company_car: "Fleet Vehicle",
+          preset_clinic_water: "Shop / Clinic Heater",
+          preset_home_ac: "Home AC / Heat Pump",
+          common_title: "📋 Basic Settings & Period",
+          label_item_name: "Equipment Name / Memo (Optional)",
+          ph_item_name: "e.g., Plant 2 Package AC Unit",
+          label_years: "Comparison Period (1–15 years)",
+          label_currency: "Currency Symbol",
+          curr_none: "None",
+          label_decision_memo: "Approval / Decision Note (Shown on Print/PDF, Optional)",
+          ph_decision_memo: "e.g., Parts discontinued; replacement recommended before peak season",
+          badge_a: "Plan A",
+          plan_a_title: "Repair & Keep",
+          label_a_repair: "Immediate Repair Cost",
+          label_a_downtime: "Downtime Loss / Rental Cost (Optional)",
+          label_a_annual: "Annual Maintenance & Energy/Fuel Cost",
+          label_a_extra: "Est. Extra Annual Repairs (Avg, Optional)",
+          label_a_salvage: "Residual / Resale Value at End (Optional)",
+          badge_b: "Plan B",
+          plan_b_title: "Replace with New",
+          label_b_buy: "New Purchase Price (Incl. Installation)",
+          label_b_disposal: "Old Unit Removal / Disposal Cost (Optional)",
+          label_b_discount: "Discounts / Rebates / Trade-in (Optional)",
+          label_b_annual: "Annual Maintenance & Energy/Fuel (New Unit)",
+          label_b_salvage: "Residual / Resale Value at End (Optional)",
+          btn_sample: "Load Sample",
+          btn_print: "Print / PDF (A4)",
+          btn_copy: "Copy Summary",
+          btn_clear: "Clear Inputs",
+          result_title: "📊 Verdict & Break-Even Point",
+          print_sheet_title: "Repair vs Replace Comparison Sheet",
+          print_date_label: "Date: ",
+          print_item_label: "Equipment: ",
+          kpi_a_total: "Plan A Total Cost",
+          kpi_b_total: "Plan B Total Cost",
+          kpi_diff: "Total Difference",
+          legend_a: "Plan A: Repair & Keep",
+          legend_b: "Plan B: Replace with New",
+          salvage_note: "* Residual/resale value is deducted in the final year.",
+          th_year: "Year",
+          th_plan_a: "Plan A Cumulative",
+          th_plan_b: "Plan B Cumulative",
+          th_diff: "Diff (A - B)",
+          th_winner: "Cheaper",
+          year_unit: "Year {y}",
+          win_a_pill: "Plan A",
+          win_b_pill: "Plan B",
+          win_tie_pill: "Tie",
+          verdict_b_win: "Replace is cheaper (Save {diff})",
+          verdict_a_win: "Repair is cheaper (Save {diff})",
+          verdict_tie: "Equal cost over the period (Diff 0)",
+          verdict_monthly: "(~{monthly} / month saved)",
+          breakeven_immediate: "Break-even: Replace is cheaper from Day 1",
+          breakeven_at: "Break-even point: ~{y} yr {m} mo (Month {totalM}) to pay off replacement",
+          breakeven_none: "Break-even: Repair stays cheaper within {years} years",
+          label_print_memo: "Decision Note: ",
+          disclaimer_text: "Disclaimer: Cumulative costs, savings, monthly equivalents, and break-even points are estimates based solely on your inputs. Taxes, depreciation, unexpected breakdowns, and utility price changes are excluded. We do not guarantee accuracy for final purchasing decisions; all responsibility rests with the user.",
+          bookmark_hint: "💡 Bookmark this page or add it to your home screen for quick access next time.",
+          saved_title: "💾 Saved Comparisons (Stored Locally in Browser)",
+          ph_save_name: "Name (e.g., Factory HVAC 2026)",
+          btn_save_pattern: "Save Current",
+          saved_empty: "No saved patterns yet.",
+          btn_load: "Load",
+          btn_delete: "Delete",
+          toast_saved: "Pattern saved locally.",
+          toast_loaded: "Pattern loaded.",
+          toast_deleted: "Pattern deleted.",
+          toast_copied: "Summary copied to clipboard.",
+          toast_shared: "Share link copied to clipboard.",
+          toast_cleared: "Inputs cleared.",
+          toast_restored: "Previous inputs restored.",
+          toast_preset: "Preset loaded.",
+          toast_need_name: "Please enter a name to save.",
+          share_title: "Repair vs Replace Break-Even Calc Lite",
+          share_text: "A free, no-signup equipment replacement break-even calculator to compare repairing vs buying new.",
+          copy_header: "[Repair vs Replace Comparison Summary]",
+          copy_item: "Equipment: {v}",
+          copy_period: "Period: {y} years",
+          copy_a: "Plan A (Repair) Total: {v}",
+          copy_b: "Plan B (Replace) Total: {v}",
+          copy_verdict: "Verdict: {v}",
+          copy_breakeven: "{v}",
+          copy_memo: "Note: {v}",
+          guide_h2: "How to Decide Between Repairing and Replacing Equipment",
+          guide_p1: "Whether you manage a workshop, store, clinic, rental property, or home, deciding whether to repair a broken unit or buy new can be tricky. This repair vs replace calculator free online tool lets you run an equipment replacement break even calculation with no signup directly in your browser.",
+          guide_h3_1: "1. Look Beyond the Repair Bill: Include Downtime & Ongoing Fixes",
+          guide_p2: "A common mistake in machine repair or buy new cost comparison is ignoring downtime losses, temporary rental costs, and expected extra annual repairs on aging gear. Adding those numbers reveals the real cost of keeping Plan A running.",
+          guide_h3_2: "2. Factor in Disposal, Rebates, and Energy Savings",
+          guide_p3: "When evaluating replacement, include removal/disposal fees alongside purchase price, then subtract rebates, trade-in credits, lower annual energy bills, and end-of-period resale value to calculate a reliable payback period.",
+          guide_h3_3: "3. Simple Workflow & Printable Approval Sheet",
+          guide_li1: "Tap a preset (Factory HVAC, Commercial Fridge, Machine Tool, Fleet Vehicle, Clinic Heater, or Home AC) to load realistic starting values.",
+          guide_li2: "Edit the fields with your actual quotes to instantly update the break-even point, monthly savings, SVG chart, and yearly table.",
+          guide_li3: "Use Print / PDF (A4) to generate a clean comparison sheet without ads or buttons for quick approval meetings.",
+          faq_h2: "Frequently Asked Questions (FAQ)",
+          faq_q1: "Q. Are my numbers sent to an external server?",
+          faq_a1: "No. Everything runs locally in your browser and saved comparisons are stored only in your device's LocalStorage.",
+          faq_q2: "Q. Why does it say repair stays cheaper within the period?",
+          faq_a2: "If cumulative replacement costs remain higher than repair costs throughout the chosen years, the initial investment does not pay off yet. Try increasing the comparison period to see when it crosses over.",
+          faq_q3: "Q. Can I use this as a simple appliance or fleet vehicle ROI calculator?",
+          faq_a3: "Yes. It works as both a simple appliance repair vs replace calculator and a fleet vehicle repair vs replace ROI calculator.",
+          top_link: "Home",
+          about_link: "About",
+          privacy_link: "Privacy Policy",
+          footer_copy: "© 2026 Repair vs Replace Break-Even Calc Lite"
+        },
+        zh: {
+          page_title: "设备更新：维修 vs 换新 盈亏平衡计算器 v2 | 免费免注册",
+          meta_desc: "免费在线设备维修与更换成本对比计算器，无需注册。快速计算机器、空调、冷柜、公司车辆维修或换新需要几年几个月回本，支持A4打印报告。",
+          app_title: "设备更新：维修 vs 换新 盈亏平衡计算器 v2",
+          app_subtitle: "无需注册，即刻对比机器、空调、车辆的维修延寿与购置新品总成本",
+          lang_auto: "AUTO (自动识别)",
+          btn_share: "分享此工具",
+          btn_share_result: "分享给有同样困扰的朋友",
+          undo_msg: "已清空输入内容。",
+          btn_undo: "撤销",
+          preset_title: "⚡ 一键预设（体验示例数据）",
+          preset_factory_ac: "工厂空调",
+          preset_commercial_fridge: "商用冷柜",
+          preset_machine_tool: "加工设备",
+          preset_company_car: "公司车辆",
+          preset_clinic_water: "门店/诊所热水器",
+          preset_home_ac: "家用空调/热泵",
+          common_title: "📋 基本设置与比较周期",
+          label_item_name: "设备名称 / 备注（可选）",
+          ph_item_name: "例：二号车间空调机组",
+          label_years: "比较年数（1〜15年）",
+          label_currency: "货币符号",
+          curr_none: "无符号",
+          label_decision_memo: "审批 / 判断备注（显示在打印PDF中，可选）",
+          ph_decision_memo: "例：原厂停产配件，建议直接换新",
+          badge_a: "方案A",
+          plan_a_title: "维修继续使用",
+          label_a_repair: "本次维修费用",
+          label_a_downtime: "停机损失 / 备用机租赁费（可选）",
+          label_a_annual: "年维护保养与电费/燃料费",
+          label_a_extra: "预计年均追加维修费（可选）",
+          label_a_salvage: "期末残值 / 转卖价值（可选）",
+          badge_b: "方案B",
+          plan_b_title: "更换新设备",
+          label_b_buy: "新机购置费（含安装施工）",
+          label_b_disposal: "旧机拆除 / 处置费（可选）",
+          label_b_discount: "折扣 / 补贴 / 旧机抵扣（可选）",
+          label_b_annual: "年维护保养与电费/燃料费（节能后）",
+          label_b_salvage: "期末残值 / 转卖价值（可选）",
+          btn_sample: "加载示例",
+          btn_print: "打印 / PDF（A4）",
+          btn_copy: "复制结果文本",
+          btn_clear: "清空输入",
+          result_title: "📊 对比结论与盈亏平衡点",
+          print_sheet_title: "设备维修 vs 换新 成本对比表",
+          print_date_label: "生成日期：",
+          print_item_label: "对象设备：",
+          kpi_a_total: "方案A（维修）总成本",
+          kpi_b_total: "方案B（换新）总成本",
+          kpi_diff: "周期总差额",
+          legend_a: "方案A：维修继续使用",
+          legend_b: "方案B：更换新设备",
+          salvage_note: "※ 期末残值/转卖金额已在最后一年扣除。",
+          th_year: "年份",
+          th_plan_a: "方案A 累计成本",
+          th_plan_b: "方案B 累计成本",
+          th_diff: "差额 (A - B)",
+          th_winner: "更划算",
+          year_unit: "第{y}年",
+          win_a_pill: "方案A",
+          win_b_pill: "方案B",
+          win_tie_pill: "持平",
+          verdict_b_win: "换新更划算（节省 {diff}）",
+          verdict_a_win: "维修更划算（节省 {diff}）",
+          verdict_tie: "周期内总成本持平（差额 0）",
+          verdict_monthly: "（每月约省 {monthly}）",
+          breakeven_immediate: "盈亏平衡点：从第1个月起换新即更划算",
+          breakeven_at: "盈亏平衡点（回本时间）：约 {y}年 {m}个月（第{totalM}个月）后换新反超",
+          breakeven_none: "盈亏平衡点：{years}年比较周期内维修更划算",
+          label_print_memo: "审批备注：",
+          disclaimer_text: "免责声明：本工具计算的累计成本、差额及回本时间仅基于用户输入作为参考，未计入税费、折旧、突发故障及能源价格波动。最终决策风险由用户自行承担。",
+          bookmark_hint: "💡 建议将本页加入书签或主屏幕，方便下次随时打开。",
+          saved_title: "💾 已保存的方案（仅存于浏览器本地）",
+          ph_save_name: "保存名称（例：车间空调2026）",
+          btn_save_pattern: "保存当前方案",
+          saved_empty: "暂无保存的方案。",
+          btn_load: "加载",
+          btn_delete: "删除",
+          toast_saved: "已保存到本地。",
+          toast_loaded: "已加载方案。",
+          toast_deleted: "已删除方案。",
+          toast_copied: "已复制结果文本。",
+          toast_shared: "已复制分享链接。",
+          toast_cleared: "已清空输入。",
+          toast_restored: "已恢复上一次输入。",
+          toast_preset: "已加载预设数据。",
+          toast_need_name: "请输入保存名称。",
+          share_title: "设备更新：维修 vs 换新 盈亏平衡计算器 v2",
+          share_text: "免费免注册的设备维修与换新成本对比工具，快速计算回本周期。",
+          copy_header: "【设备维修 vs 换新 对比结果】",
+          copy_item: "设备：{v}",
+          copy_period: "周期：{y}年",
+          copy_a: "方案A（维修）总成本：{v}",
+          copy_b: "方案B（换新）总成本：{v}",
+          copy_verdict: "结论：{v}",
+          copy_breakeven: "{v}",
+          copy_memo: "备注：{v}",
+          guide_h2: "如何正确判断设备是维修还是换新？",
+          guide_p1: "无论是工厂、门店、诊所还是家庭，面对空调、冷柜、加工设备或车辆故障时，都需要在维修延寿和购置新品之间权衡。本工具免费免注册，直接在浏览器内完成盈亏平衡测算。",
+          guide_h3_1: "1. 除了维修费，还要算上停机损失与后续保养",
+          guide_p2: "仅看眼前的维修报价容易低估总成本。加入停机损失、临时租赁费以及未来每年的追加维修费，才能得出真实的维修方案支出。",
+          guide_h3_2: "2. 换新方案需考虑处置费、补贴和节能收益",
+          guide_p3: "在购机与安装费基础上加上旧机拆除处置费，再扣除补贴、旧机抵扣、节能省下的电费/油费以及期末残值，即可精准算出回本周期。",
+          guide_h3_3: "3. 使用步骤与A4打印审批单",
+          guide_li1: "点击上方一键预设可快速载入各类设备的参考数值。",
+          guide_li2: "根据实际报价修改数值，折线图、差额和年度明细表会实时更新。",
+          guide_li3: "点击打印/PDF按钮，即可输出无广告的A4对比表用于审批汇报。",
+          faq_h2: "常见问题（FAQ）",
+          faq_q1: "Q. 输入的数据会上传到服务器吗？",
+          faq_a1: "不会。所有计算和保存记录均仅保存在您的浏览器 LocalStorage 中。",
+          faq_q2: "Q. 为什么显示周期内维修更划算？",
+          faq_a2: "如果在设定的比较年数内，换新累计成本尚未低于维修方案，则说明尚未回本。延长比较年数即可查看反超时间。",
+          faq_q3: "Q. 可以用于家用电器或公司车辆测算吗？",
+          faq_a3: "可以。内置家用空调和公司车辆预设，商用与家用场景均适用。",
+          top_link: "首页",
+          about_link: "关于本站",
+          privacy_link: "隐私政策",
+          footer_copy: "© 2026 Repair vs Replace Break-Even Calc Lite"
+        },
+        ko: {
+          page_title: "설비 교체·수리 vs 구매 손익분기 계산기 v2 | 무료·무가입",
+          meta_desc: "기계·에어컨·냉장고·법인차량 수리와 새 제품 구매 비용을 브라우저에서 무료로 비교하는 손익분기점 계산기입니다. 회원가입 없이 A4 인쇄 및 다국어를 지원합니다.",
+          app_title: "설비 교체·수리 vs 구매 손익분기 계산기 v2",
+          app_subtitle: "기계·에어컨·차량의 수리 연장과 신규 구매 비용을 무료로 즉시 비교",
+          lang_auto: "AUTO (자동 감지)",
+          btn_share: "도구 공유하기",
+          btn_share_result: "같은 고민이 있는 분께 이 도구 공유하기",
+          undo_msg: "입력 내용을 초기화했습니다.",
+          btn_undo: "되돌리기",
+          preset_title: "⚡ 원탭 프리셋 (샘플 수치 적용)",
+          preset_factory_ac: "공장 에어컨",
+          preset_commercial_fridge: "업소용 냉장고",
+          preset_machine_tool: "가공기계",
+          preset_company_car: "법인/업무 차량",
+          preset_clinic_water: "매장/의원 온수기",
+          preset_home_ac: "가정용 에어컨",
+          common_title: "📋 기본 설정 및 비교 기간",
+          label_item_name: "비교 대상 / 장비명 (선택)",
+          ph_item_name: "예: 제2공장 시스템 에어컨",
+          label_years: "비교 기간 (1~15년)",
+          label_currency: "통화 기호",
+          curr_none: "기호 없음",
+          label_decision_memo: "품의·판단 메모 (인쇄/PDF 반영, 선택)",
+          ph_decision_memo: "예: 부품 단종으로 교체 권장",
+          badge_a: "A안",
+          plan_a_title: "수리 후 연장 사용",
+          label_a_repair: "이번 수리비",
+          label_a_downtime: "가동 중단 손실 / 대체기 대여비 (선택)",
+          label_a_annual: "연간 유지·보수·전기/연료비",
+          label_a_extra: "예상 추가 수리비 (연평균, 선택)",
+          label_a_salvage: "기간 종료 후 잔존/매각 가치 (선택)",
+          badge_b: "B안",
+          plan_b_title: "신제품으로 교체",
+          label_b_buy: "신제품 구매비 (설치·공사비 포함)",
+          label_b_disposal: "기존 장비 철거·폐기비 (선택)",
+          label_b_discount: "할인·보조금·기존 장비 보상가 (선택)",
+          label_b_annual: "연간 유지·보수·전기/연료비 (절전 반영)",
+          label_b_salvage: "기간 종료 후 잔존/매각 가치 (선택)",
+          btn_sample: "샘플 불러오기",
+          btn_print: "인쇄 / PDF (A4)",
+          btn_copy: "결과 텍스트 복사",
+          btn_clear: "입력 초기화",
+          result_title: "📊 비교 판정 및 손익분기점",
+          print_sheet_title: "설비 수리 vs 교체 비용 비교표",
+          print_date_label: "작성일: ",
+          print_item_label: "대상 장비: ",
+          kpi_a_total: "A안(수리) 총비용",
+          kpi_b_total: "B안(교체) 총비용",
+          kpi_diff: "기간 총 차액",
+          legend_a: "A안: 수리 후 연장 사용",
+          legend_b: "B안: 신제품 교체",
+          salvage_note: "※ 잔존가치/매각 예정액은 마지막 연도에 차감됩니다.",
+          th_year: "연차",
+          th_plan_a: "A안 누적 비용",
+          th_plan_b: "B안 누적 비용",
+          th_diff: "차액 (A - B)",
+          th_winner: "유리한 안",
+          year_unit: "{y}년차",
+          win_a_pill: "A안 유리",
+          win_b_pill: "B안 유리",
+          win_tie_pill: "동일",
+          verdict_b_win: "교체가 유리합니다 (절감 {diff})",
+          verdict_a_win: "수리가 유리합니다 (절감 {diff})",
+          verdict_tie: "비교 기간 내 동일 (차액 0)",
+          verdict_monthly: "(월 약 {monthly} 절감)",
+          breakeven_immediate: "손익분기점: 첫 달부터 교체가 유리합니다",
+          breakeven_at: "손익분기점: 약 {y}년 {m}개월 ({totalM}개월째)에 교체가 유리해집니다",
+          breakeven_none: "손익분기점: 비교 기간({years}년) 내에는 수리가 유리합니다",
+          label_print_memo: "품의·판단 메모: ",
+          disclaimer_text: "면책 사항: 산출된 비용, 차액, 손익분기점은 입력값에 따른 참고치이며 세금·감가상각·돌발 고장·에너지 단가 변동은 반영되지 않습니다. 최종 의사결정의 책임은 사용자에게 있습니다.",
+          bookmark_hint: "💡 다음에도 바로 열 수 있도록 북마크나 홈 화면 추가를 권장합니다.",
+          saved_title: "💾 비교 패턴 저장·불러오기 (브라우저 저장)",
+          ph_save_name: "저장 이름 (예: 공장 에어컨 2026)",
+          btn_save_pattern: "현재 내용 저장",
+          saved_empty: "저장된 패턴이 없습니다.",
+          btn_load: "불러오기",
+          btn_delete: "삭제",
+          toast_saved: "패턴을 저장했습니다.",
+          toast_loaded: "패턴을 불러왔습니다.",
+          toast_deleted: "패턴을 삭제했습니다.",
+          toast_copied: "결과 텍스트를 복사했습니다.",
+          toast_shared: "공유 링크를 복사했습니다.",
+          toast_cleared: "입력 내용을 초기화했습니다.",
+          toast_restored: "이전 입력 내용을 복원했습니다.",
+          toast_preset: "프리셋 수치를 적용했습니다.",
+          toast_need_name: "저장 이름을 입력해 주세요.",
+          share_title: "설비 교체·수리 vs 구매 손익분기 계산기 v2",
+          share_text: "설비 수리와 새 제품 교체 중 무엇이 유리한지 무료로 즉시 비교해 보세요.",
+          copy_header: "[설비 수리 vs 교체 비교 결과]",
+          copy_item: "대상 장비: {v}",
+          copy_period: "비교 기간: {y}년",
+          copy_a: "A안(수리) 총비용: {v}",
+          copy_b: "B안(교체) 총비용: {v}",
+          copy_verdict: "판정: {v}",
+          copy_breakeven: "{v}",
+          copy_memo: "메모: {v}",
+          guide_h2: "수리할까 교체할까? 설비 손익분기점 판단 포인트",
+          guide_p1: "공장, 매장, 병원, 가정에서 장비가 고장 났을 때 수리와 신제품 구매 중 무엇이 더 경제적인지 회원가입 없이 무료로 계산할 수 있습니다.",
+          guide_h3_1: "1. 수리비 외에 가동 중단 손실과 유지비를 포함하세요",
+          guide_p2: "눈앞의 수리비만 보면 실제 비용을 과소평가하기 쉽습니다. 가동 중단 손실, 대체기 대여료, 예상 추가 수리비를 함께 넣어야 정확한 비교가 가능합니다.",
+          guide_h3_2: "2. 철거비·보조금·절전 효과를 반영하세요",
+          guide_p3: "신제품 구매가와 철거비를 더하고, 보조금·보상금·절전 효과·잔존가치를 빼면 정확한 회수 시점을 알 수 있습니다.",
+          guide_h3_3: "3. 사용법 및 A4 품의서 인쇄",
+          guide_li1: "상단 프리셋 버튼으로 예시 수치를 간편하게 불러옵니다.",
+          guide_li2: "견적서에 맞게 수치를 수정하면 그래프와 표가 즉시 갱신됩니다.",
+          guide_li3: "인쇄/PDF 버튼을 눌러 광고 없는 A4 보고서로 출력할 수 있습니다.",
+          faq_h2: "자주 묻는 질문 (FAQ)",
+          faq_q1: "Q. 입력한 금액이 외부 서버로 전송되나요?",
+          faq_a1: "아니요. 모든 데이터는 브라우저 LocalStorage에만 저장되며 외부로 전송되지 않습니다.",
+          faq_q2: "Q. 비교 기간 내 수리가 유리하다고 표시되는 이유는?",
+          faq_a2: "설정한 기간 안에 교체 비용이 수리 비용보다 낮아지지 않기 때문입니다. 비교 연수를 늘려 보세요.",
+          faq_q3: "Q. 가정용 에어컨이나 업무용 차량에도 쓸 수 있나요?",
+          faq_a3: "네. 관련 프리셋이 내장되어 있어 가정용·업무용 모두 활용할 수 있습니다.",
+          top_link: "홈",
+          about_link: "운영자 정보",
+          privacy_link: "개인정보처리방침",
+          footer_copy: "© 2026 Repair vs Replace Break-Even Calc Lite"
+        },
+        es: {
+          page_title: "Calculadora de Reparar vs Reemplazar | Punto de Equilibrio Gratis",
+          meta_desc: "Calculadora online gratuita de reparar o reemplazar equipos sin registro. Compare costos de maquinaria, aire acondicionado o vehículos y halle el punto de equilibrio.",
+          app_title: "Calculadora Reparar vs Reemplazar Lite",
+          app_subtitle: "Compare reparar equipos actuales o comprar nuevos al instante y sin registro",
+          lang_auto: "AUTO (Detectar)",
+          btn_share: "Compartir",
+          btn_share_result: "Compartir esta herramienta con quien la necesite",
+          undo_msg: "Entradas borradas.",
+          btn_undo: "Deshacer",
+          preset_title: "⚡ Preajustes rápidos (Datos de ejemplo)",
+          preset_factory_ac: "Clima fábrica",
+          preset_commercial_fridge: "Nevera comercial",
+          preset_machine_tool: "Maquinaria",
+          preset_company_car: "Vehículo flota",
+          preset_clinic_water: "Calentador clínica",
+          preset_home_ac: "A/C doméstico",
+          common_title: "📋 Configuración básica y periodo",
+          label_item_name: "Nombre del equipo / Nota (Opcional)",
+          ph_item_name: "Ej.: Aire acondicionado Planta 2",
+          label_years: "Periodo de comparación (1–15 años)",
+          label_currency: "Moneda",
+          curr_none: "Sin símbolo",
+          label_decision_memo: "Nota de aprobación (Visible en PDF, Opcional)",
+          ph_decision_memo: "Ej.: Repuestos descontinuados; se recomienda reemplazar",
+          badge_a: "Plan A",
+          plan_a_title: "Reparar y mantener",
+          label_a_repair: "Costo de reparación actual",
+          label_a_downtime: "Pérdida por parada / Alquiler (Opcional)",
+          label_a_annual: "Mantenimiento y energía anual",
+          label_a_extra: "Reparaciones extra anuales est. (Opcional)",
+          label_a_salvage: "Valor residual final (Opcional)",
+          badge_b: "Plan B",
+          plan_b_title: "Reemplazar por nuevo",
+          label_b_buy: "Precio nuevo (Incl. instalación)",
+          label_b_disposal: "Retiro y eliminación anterior (Opcional)",
+          label_b_discount: "Descuentos / Subsidios / Canje (Opcional)",
+          label_b_annual: "Mantenimiento y energía anual (Nuevo)",
+          label_b_salvage: "Valor residual final (Opcional)",
+          btn_sample: "Cargar ejemplo",
+          btn_print: "Imprimir / PDF (A4)",
+          btn_copy: "Copiar resumen",
+          btn_clear: "Limpiar",
+          result_title: "📊 Resultado y punto de equilibrio",
+          print_sheet_title: "Hoja comparativa Reparar vs Reemplazar",
+          print_date_label: "Fecha: ",
+          print_item_label: "Equipo: ",
+          kpi_a_total: "Costo total Plan A",
+          kpi_b_total: "Costo total Plan B",
+          kpi_diff: "Diferencia total",
+          legend_a: "Plan A: Reparar",
+          legend_b: "Plan B: Reemplazar",
+          salvage_note: "* El valor residual se deduce en el último año.",
+          th_year: "Año",
+          th_plan_a: "Plan A Acum.",
+          th_plan_b: "Plan B Acum.",
+          th_diff: "Dif. (A - B)",
+          th_winner: "Mejor",
+          year_unit: "Año {y}",
+          win_a_pill: "Plan A",
+          win_b_pill: "Plan B",
+          win_tie_pill: "Empate",
+          verdict_b_win: "Reemplazar conviene (Ahorro {diff})",
+          verdict_a_win: "Reparar conviene (Ahorro {diff})",
+          verdict_tie: "Igual costo en el periodo (Dif. 0)",
+          verdict_monthly: "(~{monthly} / mes ahorrado)",
+          breakeven_immediate: "Equilibrio: Reemplazar conviene desde el mes 1",
+          breakeven_at: "Equilibrio: aprox. {y} años {m} meses (Mes {totalM})",
+          breakeven_none: "Equilibrio: Reparar conviene dentro de {years} años",
+          label_print_memo: "Nota de decisión: ",
+          disclaimer_text: "Aviso: Los cálculos son estimaciones basadas solo en sus datos. No incluyen impuestos, depreciación ni cambios tarifarios. El usuario asume toda responsabilidad.",
+          bookmark_hint: "💡 Guarde esta página en favoritos para acceder rápido la próxima vez.",
+          saved_title: "💾 Comparaciones guardadas (Local)",
+          ph_save_name: "Nombre (Ej.: A/C Planta 2026)",
+          btn_save_pattern: "Guardar actual",
+          saved_empty: "Aún no hay patrones guardados.",
+          btn_load: "Cargar",
+          btn_delete: "Eliminar",
+          toast_saved: "Patrón guardado localmente.",
+          toast_loaded: "Patrón cargado.",
+          toast_deleted: "Patrón eliminado.",
+          toast_copied: "Resumen copiado.",
+          toast_shared: "Enlace copiado.",
+          toast_cleared: "Entradas borradas.",
+          toast_restored: "Entradas restauradas.",
+          toast_preset: "Preajuste cargado.",
+          toast_need_name: "Ingrese un nombre.",
+          share_title: "Calculadora Reparar vs Reemplazar Lite",
+          share_text: "Compare gratis si conviene reparar o reemplazar equipos y calcule el punto de equilibrio.",
+          copy_header: "[Resumen Reparar vs Reemplazar]",
+          copy_item: "Equipo: {v}",
+          copy_period: "Periodo: {y} años",
+          copy_a: "Plan A (Reparar): {v}",
+          copy_b: "Plan B (Reemplazar): {v}",
+          copy_verdict: "Resultado: {v}",
+          copy_breakeven: "{v}",
+          copy_memo: "Nota: {v}",
+          guide_h2: "Cómo decidir entre reparar y reemplazar un equipo",
+          guide_p1: "Esta herramienta gratuita sin registro le permite calcular el punto de equilibrio entre reparar un equipo existente o comprar uno nuevo directamente en el navegador.",
+          guide_h3_1: "1. Incluya tiempos muertos y reparaciones futuras",
+          guide_p2: "No mire solo la factura actual; sume pérdidas por parada, alquileres temporales y reparaciones anuales estimadas.",
+          guide_h3_2: "2. Considere eliminación, subsidios y ahorro energético",
+          guide_p3: "Restar rebajas, ahorro anual de energía y valor residual final revela cuándo se recupera la inversión.",
+          guide_h3_3: "3. Uso rápido e informe A4",
+          guide_li1: "Use un preajuste superior para cargar valores de ejemplo.",
+          guide_li2: "Edite con sus cotizaciones reales para ver el gráfico al instante.",
+          guide_li3: "Pulse Imprimir / PDF para obtener una hoja A4 limpia sin anuncios.",
+          faq_h2: "Preguntas frecuentes (FAQ)",
+          faq_q1: "P. ¿Mis datos se envían a un servidor?",
+          faq_a1: "No. Todo se procesa y guarda únicamente en su navegador.",
+          faq_q2: "P. ¿Por qué dice que reparar conviene en el periodo?",
+          faq_a2: "Porque la inversión inicial del reemplazo no se recupera dentro de los años elegidos.",
+          faq_q3: "P. ¿Sirve para electrodomésticos y vehículos?",
+          faq_a3: "Sí, incluye preajustes para ambos casos.",
+          top_link: "Inicio",
+          about_link: "Acerca de",
+          privacy_link: "Privacidad",
+          footer_copy: "© 2026 Repair vs Replace Break-Even Calc Lite"
+        },
+        pt: {
+          page_title: "Calculadora Reparar vs Trocar | Ponto de Equilíbrio Grátis",
+          meta_desc: "Calculadora online gratuita para comparar consertar ou trocar máquinas, ar-condicionado e veículos sem cadastro. Descubra o tempo de retorno.",
+          app_title: "Calculadora Reparar vs Trocar Lite",
+          app_subtitle: "Compare consertar o equipamento atual ou comprar novo em segundos, grátis",
+          lang_auto: "AUTO (Detectar)",
+          btn_share: "Compartilhar",
+          btn_share_result: "Compartilhar esta ferramenta com quem precisa",
+          undo_msg: "Campos limpos.",
+          btn_undo: "Desfazer",
+          preset_title: "⚡ Predefinições rápidas (Exemplos)",
+          preset_factory_ac: "Ar fábrica",
+          preset_commercial_fridge: "Geladeira comercial",
+          preset_machine_tool: "Máquina",
+          preset_company_car: "Veículo frota",
+          preset_clinic_water: "Aquecedor clínica",
+          preset_home_ac: "Ar residencial",
+          common_title: "📋 Configurações básicas e período",
+          label_item_name: "Nome do equipamento / Nota (Opcional)",
+          ph_item_name: "Ex.: Ar-condicionado Setor 2",
+          label_years: "Período de comparação (1–15 anos)",
+          label_currency: "Moeda",
+          curr_none: "Sem símbolo",
+          label_decision_memo: "Nota de aprovação (No PDF, Opcional)",
+          ph_decision_memo: "Ex.: Peças fora de linha; troca recomendada",
+          badge_a: "Plano A",
+          plan_a_title: "Reparar e manter",
+          label_a_repair: "Custo do reparo atual",
+          label_a_downtime: "Parada / Aluguel substituto (Opcional)",
+          label_a_annual: "Manutenção e energia anual",
+          label_a_extra: "Reparos extras anuais est. (Opcional)",
+          label_a_salvage: "Valor residual final (Opcional)",
+          badge_b: "Plano B",
+          plan_b_title: "Trocar por novo",
+          label_b_buy: "Preço novo (Incl. instalação)",
+          label_b_disposal: "Remoção e descarte antigo (Opcional)",
+          label_b_discount: "Descontos / Subsídios / Troca (Opcional)",
+          label_b_annual: "Manutenção e energia anual (Novo)",
+          label_b_salvage: "Valor residual final (Opcional)",
+          btn_sample: "Carregar exemplo",
+          btn_print: "Imprimir / PDF (A4)",
+          btn_copy: "Copiar resumo",
+          btn_clear: "Limpar",
+          result_title: "📊 Veredito e ponto de equilíbrio",
+          print_sheet_title: "Planilha Reparar vs Trocar",
+          print_date_label: "Data: ",
+          print_item_label: "Equipamento: ",
+          kpi_a_total: "Custo total Plano A",
+          kpi_b_total: "Custo total Plano B",
+          kpi_diff: "Diferença total",
+          legend_a: "Plano A: Reparar",
+          legend_b: "Plano B: Trocar",
+          salvage_note: "* Valor residual deduzido no último ano.",
+          th_year: "Ano",
+          th_plan_a: "Plano A Acum.",
+          th_plan_b: "Plano B Acum.",
+          th_diff: "Dif. (A - B)",
+          th_winner: "Melhor",
+          year_unit: "Ano {y}",
+          win_a_pill: "Plano A",
+          win_b_pill: "Plano B",
+          win_tie_pill: "Empate",
+          verdict_b_win: "Trocar compensa (Economia {diff})",
+          verdict_a_win: "Reparar compensa (Economia {diff})",
+          verdict_tie: "Custo igual no período (Dif. 0)",
+          verdict_monthly: "(~{monthly} / mês economizado)",
+          breakeven_immediate: "Equilíbrio: Trocar compensa desde o mês 1",
+          breakeven_at: "Equilíbrio: aprox. {y} anos {m} meses (Mês {totalM})",
+          breakeven_none: "Equilíbrio: Reparar compensa em {years} anos",
+          label_print_memo: "Nota de decisão: ",
+          disclaimer_text: "Aviso: Os valores são estimativas baseadas apenas nos seus dados, sem impostos, depreciação ou variação tarifária.",
+          bookmark_hint: "💡 Adicione aos favoritos para abrir rapidamente na próxima vez.",
+          saved_title: "💾 Comparações salvas (Local)",
+          ph_save_name: "Nome (Ex.: Ar Fábrica 2026)",
+          btn_save_pattern: "Salvar atual",
+          saved_empty: "Nenhum padrão salvo.",
+          btn_load: "Carregar",
+          btn_delete: "Excluir",
+          toast_saved: "Padrão salvo.",
+          toast_loaded: "Padrão carregado.",
+          toast_deleted: "Padrão excluído.",
+          toast_copied: "Resumo copiado.",
+          toast_shared: "Link copiado.",
+          toast_cleared: "Campos limpos.",
+          toast_restored: "Campos restaurados.",
+          toast_preset: "Predefinição aplicada.",
+          toast_need_name: "Digite um nome.",
+          share_title: "Calculadora Reparar vs Trocar Lite",
+          share_text: "Compare grátis se vale a pena consertar ou trocar equipamentos.",
+          copy_header: "[Resumo Reparar vs Trocar]",
+          copy_item: "Equipamento: {v}",
+          copy_period: "Período: {y} anos",
+          copy_a: "Plano A (Reparar): {v}",
+          copy_b: "Plano B (Trocar): {v}",
+          copy_verdict: "Resultado: {v}",
+          copy_breakeven: "{v}",
+          copy_memo: "Nota: {v}",
+          guide_h2: "Como decidir entre reparar e trocar equipamentos",
+          guide_p1: "Ferramenta gratuita sem cadastro para calcular o ponto de equilíbrio entre conserto e compra nova direto no navegador.",
+          guide_h3_1: "1. Inclua paradas e reparos futuros",
+          guide_p2: "Considere perdas por máquina parada, aluguel temporário e reparos anuais extras.",
+          guide_h3_2: "2. Avalie descarte, subsídios e economia de energia",
+          guide_p3: "Descontar subsídios, economia energética e valor residual mostra o retorno real.",
+          guide_h3_3: "3. Uso simples e relatório A4",
+          guide_li1: "Toque em uma predefinição para começar rápido.",
+          guide_li2: "Edite os números conforme seu orçamento.",
+          guide_li3: "Imprima ou salve em PDF A4 sem anúncios.",
+          faq_h2: "Perguntas frequentes (FAQ)",
+          faq_q1: "P. Meus dados vão para algum servidor?",
+          faq_a1: "Não. Tudo fica salvo apenas no navegador do seu dispositivo.",
+          faq_q2: "P. Por que diz que reparar compensa no período?",
+          faq_a2: "O investimento inicial da troca não se paga dentro dos anos escolhidos.",
+          faq_q3: "P. Funciona para eletrodomésticos e frota?",
+          faq_a3: "Sim, há predefinições prontas para ambos.",
+          top_link: "Início",
+          about_link: "Sobre",
+          privacy_link: "Privacidade",
+          footer_copy: "© 2026 Repair vs Replace Break-Even Calc Lite"
+        },
+        fr: {
+          page_title: "Calculateur Réparer vs Remplacer | Seuil de Rentabilité Gratuit",
+          meta_desc: "Calculateur gratuit en ligne pour comparer la réparation ou le remplacement d'équipements sans inscription. Trouvez le point mort et imprimez en A4.",
+          app_title: "Calculateur Réparer vs Remplacer Lite",
+          app_subtitle: "Comparez réparation et achat neuf instantanément, gratuit et sans compte",
+          lang_auto: "AUTO (Détecter)",
+          btn_share: "Partager",
+          btn_share_result: "Partager cet outil avec vos collègues",
+          undo_msg: "Champs effacés.",
+          btn_undo: "Annuler",
+          preset_title: "⚡ Préréglages rapides (Exemples)",
+          preset_factory_ac: "Clim usine",
+          preset_commercial_fridge: "Frigo pro",
+          preset_machine_tool: "Machine-outil",
+          preset_company_car: "Véhicule pro",
+          preset_clinic_water: "Chauffe-eau",
+          preset_home_ac: "Clim maison",
+          common_title: "📋 Paramètres de base",
+          label_item_name: "Nom de l'équipement (Optionnel)",
+          ph_item_name: "Ex. : Climatisation Atelier 2",
+          label_years: "Période de comparaison (1–15 ans)",
+          label_currency: "Devise",
+          curr_none: "Aucun",
+          label_decision_memo: "Note de décision (PDF, Optionnel)",
+          ph_decision_memo: "Ex. : Pièces indisponibles, remplacement conseillé",
+          badge_a: "Plan A",
+          plan_a_title: "Réparer et garder",
+          label_a_repair: "Coût de réparation immédiat",
+          label_a_downtime: "Perte d'arrêt / Location (Optionnel)",
+          label_a_annual: "Entretien et énergie annuels",
+          label_a_extra: "Réparations extra annuelles (Optionnel)",
+          label_a_salvage: "Valeur résiduelle finale (Optionnel)",
+          badge_b: "Plan B",
+          plan_b_title: "Remplacer par neuf",
+          label_b_buy: "Prix neuf (Installation incl.)",
+          label_b_disposal: "Dépose et recyclage (Optionnel)",
+          label_b_discount: "Remises / Aides / Reprise (Optionnel)",
+          label_b_annual: "Entretien et énergie annuels (Neuf)",
+          label_b_salvage: "Valeur résiduelle finale (Optionnel)",
+          btn_sample: "Charger exemple",
+          btn_print: "Imprimer / PDF (A4)",
+          btn_copy: "Copier le résumé",
+          btn_clear: "Effacer",
+          result_title: "📊 Verdict et seuil de rentabilité",
+          print_sheet_title: "Comparatif Réparer vs Remplacer",
+          print_date_label: "Date : ",
+          print_item_label: "Équipement : ",
+          kpi_a_total: "Coût total Plan A",
+          kpi_b_total: "Coût total Plan B",
+          kpi_diff: "Écart total",
+          legend_a: "Plan A : Réparer",
+          legend_b: "Plan B : Remplacer",
+          salvage_note: "* La valeur résiduelle est déduite la dernière année.",
+          th_year: "Année",
+          th_plan_a: "Plan A Cum.",
+          th_plan_b: "Plan B Cum.",
+          th_diff: "Écart (A - B)",
+          th_winner: "Meilleur",
+          year_unit: "An {y}",
+          win_a_pill: "Plan A",
+          win_b_pill: "Plan B",
+          win_tie_pill: "Égal",
+          verdict_b_win: "Remplacer est rentable (Économie {diff})",
+          verdict_a_win: "Réparer est rentable (Économie {diff})",
+          verdict_tie: "Coût identique sur la période (Écart 0)",
+          verdict_monthly: "(~{monthly} / mois économisés)",
+          breakeven_immediate: "Rentabilité : Remplacer est gagnant dès le mois 1",
+          breakeven_at: "Point mort : env. {y} ans {m} mois (Mois {totalM})",
+          breakeven_none: "Point mort : Réparer reste moins cher sur {years} ans",
+          label_print_memo: "Note : ",
+          disclaimer_text: "Avertissement : Les résultats sont des estimations basées uniquement sur vos saisies (hors taxes, amortissement et imprévus).",
+          bookmark_hint: "💡 Ajoutez cette page aux favoris pour y revenir rapidement.",
+          saved_title: "💾 Comparaisons enregistrées (Local)",
+          ph_save_name: "Nom (Ex. : Clim Usine 2026)",
+          btn_save_pattern: "Enregistrer",
+          saved_empty: "Aucun modèle enregistré.",
+          btn_load: "Charger",
+          btn_delete: "Supprimer",
+          toast_saved: "Modèle enregistré.",
+          toast_loaded: "Modèle chargé.",
+          toast_deleted: "Modèle supprimé.",
+          toast_copied: "Résumé copié.",
+          toast_shared: "Lien copié.",
+          toast_cleared: "Champs effacés.",
+          toast_restored: "Saisie restaurée.",
+          toast_preset: "Préréglage appliqué.",
+          toast_need_name: "Veuillez saisir un nom.",
+          share_title: "Calculateur Réparer vs Remplacer Lite",
+          share_text: "Comparez gratuitement réparation et remplacement d'équipements sans inscription.",
+          copy_header: "[Résumé Réparer vs Remplacer]",
+          copy_item: "Équipement : {v}",
+          copy_period: "Période : {y} ans",
+          copy_a: "Plan A (Réparer) : {v}",
+          copy_b: "Plan B (Remplacer) : {v}",
+          copy_verdict: "Verdict : {v}",
+          copy_breakeven: "{v}",
+          copy_memo: "Note : {v}",
+          guide_h2: "Comment choisir entre réparer et remplacer ?",
+          guide_p1: "Cet outil gratuit sans inscription calcule le point mort entre réparation et remplacement directement dans votre navigateur.",
+          guide_h3_1: "1. Incluez les temps d'arrêt et futures pannes",
+          guide_p2: "Ajoutez les pertes d'exploitation, locations temporaires et réparations annuelles prévues.",
+          guide_h3_2: "2. Intégrez aides et économies d'énergie",
+          guide_p3: "Déduisez primes, économies annuelles et valeur résiduelle pour un calcul réaliste.",
+          guide_h3_3: "3. Rapport A4 imprimable",
+          guide_li1: "Choisissez un préréglage pour tester rapidement.",
+          guide_li2: "Adaptez avec vos devis réels.",
+          guide_li3: "Imprimez en PDF A4 propre sans publicité.",
+          faq_h2: "FAQ",
+          faq_q1: "Q. Mes données sont-elles envoyées sur un serveur ?",
+          faq_a1: "Non. Tout reste stocké localement dans votre navigateur.",
+          faq_q2: "Q. Pourquoi réparer reste-t-il gagnant sur la période ?",
+          faq_a2: "L'investissement initial n'est pas encore amorti sur la durée choisie.",
+          faq_q3: "Q. Est-ce adapté aux véhicules et appareils domestiques ?",
+          faq_a3: "Oui, des préréglages dédiés sont inclus.",
+          top_link: "Accueil",
+          about_link: "À propos",
+          privacy_link: "Confidentialité",
+          footer_copy: "© 2026 Repair vs Replace Break-Even Calc Lite"
+        },
+        de: {
+          page_title: "Reparieren vs. Neu kaufen Rechner | Amortisation Kostenlos",
+          meta_desc: "Kostenloser Online-Rechner ohne Anmeldung: Vergleichen Sie Reparatur und Neukauf von Maschinen, Klimaanlagen oder Fahrzeugen inkl. A4-Druck.",
+          app_title: "Reparieren vs. Neu kaufen Rechner Lite",
+          app_subtitle: "Reparatur und Neukauf kostenlos und ohne Registrierung sofort vergleichen",
+          lang_auto: "AUTO (Erkennen)",
+          btn_share: "Teilen",
+          btn_share_result: "Dieses Tool weiterempfehlen",
+          undo_msg: "Eingaben gelöscht.",
+          btn_undo: "Rückgängig",
+          preset_title: "⚡ Schnell-Vorlagen (Beispielwerte)",
+          preset_factory_ac: "Hallenklima",
+          preset_commercial_fridge: "Gewerbekühler",
+          preset_machine_tool: "Maschine",
+          preset_company_car: "Firmenwagen",
+          preset_clinic_water: "Warmwasser",
+          preset_home_ac: "Hausklima",
+          common_title: "📋 Grundeinstellungen & Zeitraum",
+          label_item_name: "Gerätename / Notiz (Optional)",
+          ph_item_name: "z. B. Klimaanlage Halle 2",
+          label_years: "Vergleichszeitraum (1–15 Jahre)",
+          label_currency: "Währung",
+          curr_none: "Kein Symbol",
+          label_decision_memo: "Entscheidungsnotiz (im PDF, Optional)",
+          ph_decision_memo: "z. B. Ersatzteile eingestellt, Neukauf empfohlen",
+          badge_a: "Plan A",
+          plan_a_title: "Reparieren & behalten",
+          label_a_repair: "Aktuelle Reparaturkosten",
+          label_a_downtime: "Ausfallverlust / Mietgerät (Optional)",
+          label_a_annual: "Jährl. Wartung & Energie/Kraftstoff",
+          label_a_extra: "Gesch. Zusatzreparaturen/Jahr (Optional)",
+          label_a_salvage: "Restwert am Periodenende (Optional)",
+          badge_b: "Plan B",
+          plan_b_title: "Neu anschaffen",
+          label_b_buy: "Kaufpreis neu (inkl. Montage)",
+          label_b_disposal: "Ausbau & Entsorgung Altgerät (Optional)",
+          label_b_discount: "Rabatte / Förderung / Inzahlungnahme",
+          label_b_annual: "Jährl. Wartung & Energie (Neugerät)",
+          label_b_salvage: "Restwert am Periodenende (Optional)",
+          btn_sample: "Beispiel laden",
+          btn_print: "Drucken / PDF (A4)",
+          btn_copy: "Text kopieren",
+          btn_clear: "Leeren",
+          result_title: "📊 Ergebnis & Break-Even-Punkt",
+          print_sheet_title: "Vergleichsblatt Reparieren vs. Neu kaufen",
+          print_date_label: "Datum: ",
+          print_item_label: "Gerät: ",
+          kpi_a_total: "Gesamtkosten Plan A",
+          kpi_b_total: "Gesamtkosten Plan B",
+          kpi_diff: "Gesamtdifferenz",
+          legend_a: "Plan A: Reparieren",
+          legend_b: "Plan B: Neu kaufen",
+          salvage_note: "* Der Restwert wird im letzten Jahr abgezogen.",
+          th_year: "Jahr",
+          th_plan_a: "Plan A kum.",
+          th_plan_b: "Plan B kum.",
+          th_diff: "Diff. (A - B)",
+          th_winner: "Günstiger",
+          year_unit: "Jahr {y}",
+          win_a_pill: "Plan A",
+          win_b_pill: "Plan B",
+          win_tie_pill: "Gleich",
+          verdict_b_win: "Neukauf günstiger (Ersparnis {diff})",
+          verdict_a_win: "Reparatur günstiger (Ersparnis {diff})",
+          verdict_tie: "Gleiche Kosten im Zeitraum (Diff. 0)",
+          verdict_monthly: "(~{monthly} / Monat gespart)",
+          breakeven_immediate: "Break-Even: Neukauf lohnt sich ab Monat 1",
+          breakeven_at: "Break-Even: ca. {y} J. {m} Mon. (Monat {totalM})",
+          breakeven_none: "Break-Even: Reparatur günstiger in {years} Jahren",
+          label_print_memo: "Notiz: ",
+          disclaimer_text: "Hinweis: Alle Werte sind Schätzungen auf Basis Ihrer Eingaben ohne Steuern, Abschreibung oder Preisänderungen.",
+          bookmark_hint: "💡 Setzen Sie ein Lesezeichen für den schnellen Zugriff.",
+          saved_title: "💾 Gespeicherte Vergleiche (Lokal)",
+          ph_save_name: "Name (z. B. Klima Halle 2026)",
+          btn_save_pattern: "Speichern",
+          saved_empty: "Noch keine Vorlagen gespeichert.",
+          btn_load: "Laden",
+          btn_delete: "Löschen",
+          toast_saved: "Lokal gespeichert.",
+          toast_loaded: "Vorlage geladen.",
+          toast_deleted: "Vorlage gelöscht.",
+          toast_copied: "Text kopiert.",
+          toast_shared: "Link kopiert.",
+          toast_cleared: "Eingaben geleert.",
+          toast_restored: "Eingaben wiederhergestellt.",
+          toast_preset: "Vorlage übernommen.",
+          toast_need_name: "Bitte Namen eingeben.",
+          share_title: "Reparieren vs. Neu kaufen Rechner Lite",
+          share_text: "Kostenlos vergleichen, ob sich Reparatur oder Neukauf schneller rechnet.",
+          copy_header: "[Vergleich Reparieren vs. Neu kaufen]",
+          copy_item: "Gerät: {v}",
+          copy_period: "Zeitraum: {y} Jahre",
+          copy_a: "Plan A (Reparieren): {v}",
+          copy_b: "Plan B (Neu kaufen): {v}",
+          copy_verdict: "Ergebnis: {v}",
+          copy_breakeven: "{v}",
+          copy_memo: "Notiz: {v}",
+          guide_h2: "Reparieren oder neu kaufen? So entscheiden Sie richtig",
+          guide_p1: "Dieser kostenlose Rechner ohne Anmeldung ermittelt direkt im Browser, wann sich ein Neukauf gegenüber einer Reparatur amortisiert.",
+          guide_h3_1: "1. Ausfallzeiten und Folgereparaturen einbeziehen",
+          guide_p2: "Ergänzen Sie Ausfallverluste, Mietkosten und geschätzte Zusatzreparaturen für ein realistisches Bild.",
+          guide_h3_2: "2. Entsorgung, Förderung und Energieersparnis",
+          guide_p3: "Ziehen Sie Rabatte, geringere Energiekosten und den Restwert ab.",
+          guide_h3_3: "3. Einfache Nutzung & A4-Druck",
+          guide_li1: "Nutzen Sie die Schnell-Vorlagen oben.",
+          guide_li2: "Passen Sie die Werte an Ihre Angebote an.",
+          guide_li3: "Erstellen Sie ein werbefreies A4-PDF.",
+          faq_h2: "Häufige Fragen (FAQ)",
+          faq_q1: "F. Werden meine Daten an einen Server gesendet?",
+          faq_a1: "Nein. Alle Daten bleiben lokal in Ihrem Browser.",
+          faq_q2: "F. Warum bleibt die Reparatur im Zeitraum günstiger?",
+          faq_a2: "Die Investition hat sich innerhalb der gewählten Jahre noch nicht amortisiert.",
+          faq_q3: "F. Auch für Haushaltsgeräte und Firmenwagen?",
+          faq_a3: "Ja, passende Vorlagen sind enthalten.",
+          top_link: "Start",
+          about_link: "Über uns",
+          privacy_link: "Datenschutz",
+          footer_copy: "© 2026 Repair vs Replace Break-Even Calc Lite"
+        }
+      };
+const PRESETS = {
+        factory_ac: {
+          nameKey: "preset_factory_ac",
+          years: 7,
+          aRepairCost: 180000, aDowntimeCost: 50000, aAnnualCost: 240000, aExtraRepair: 50000, aSalvage: 0,
+          bBuyCost: 650000, bDisposalCost: 30000, bDiscount: 50000, bAnnualCost: 150000, bSalvage: 80000
+        },
+        commercial_fridge: {
+          nameKey: "preset_commercial_fridge",
+          years: 6,
+          aRepairCost: 110000, aDowntimeCost: 40000, aAnnualCost: 120000, aExtraRepair: 35000, aSalvage: 0,
+          bBuyCost: 420000, bDisposalCost: 20000, bDiscount: 30000, bAnnualCost: 75000, bSalvage: 40000
+        },
+        machine_tool: {
+          nameKey: "preset_machine_tool",
+          years: 8,
+          aRepairCost: 450000, aDowntimeCost: 200000, aAnnualCost: 380000, aExtraRepair: 120000, aSalvage: 100000,
+          bBuyCost: 2800000, bDisposalCost: 150000, bDiscount: 400000, bAnnualCost: 220000, bSalvage: 600000
+        },
+        company_car: {
+          nameKey: "preset_company_car",
+          years: 5,
+          aRepairCost: 220000, aDowntimeCost: 30000, aAnnualCost: 310000, aExtraRepair: 80000, aSalvage: 100000,
+          bBuyCost: 1850000, bDisposalCost: 20000, bDiscount: 250000, bAnnualCost: 190000, bSalvage: 550000
+        },
+        clinic_water: {
+          nameKey: "preset_clinic_water",
+          years: 7,
+          aRepairCost: 95000, aDowntimeCost: 25000, aAnnualCost: 160000, aExtraRepair: 30000, aSalvage: 0,
+          bBuyCost: 380000, bDisposalCost: 25000, bDiscount: 40000, bAnnualCost: 105000, bSalvage: 20000
+        },
+        home_ac: {
+          nameKey: "preset_home_ac",
+          years: 8,
+          aRepairCost: 45000, aDowntimeCost: 0, aAnnualCost: 38000, aExtraRepair: 10000, aSalvage: 0,
+          bBuyCost: 165000, bDisposalCost: 12000, bDiscount: 15000, bAnnualCost: 22000, bSalvage: 10000
+        }
+      };
+
+      const CURRENCY_SYMBOLS = { NONE: "", JPY: "¥", USD: "$", EUR: "€", CNY: "¥" };
+      const FIELD_IDS = [
+        "itemName", "decisionMemo", "years", "currency",
+        "aRepairCost", "aDowntimeCost", "aAnnualCost", "aExtraRepair", "aSalvage",
+        "bBuyCost", "bDisposalCost", "bDiscount", "bAnnualCost", "bSalvage"
+      ];
+
+      let currentLang = "ja";
+      let lastBackupBeforeClear = null;
+      let undoTimer = null;
+      let lastSummaryText = "";
+
+      const $ = (id) => document.getElementById(id);
+
+      function t(key, vars) {
+        const dict = translations[currentLang] || translations.en;
+        let str = (dict && dict[key] !== undefined) ? dict[key] : (translations.en[key] || key);
+        if (vars) {
+          Object.keys(vars).forEach((k) => {
+            str = str.replace(new RegExp("\\{" + k + "\\}", "g"), String(vars[k]));
+          });
+        }
+        return str;
+      }
+
+      function numVal(id) {
+        const raw = ($(id) ? $(id).value : "").toString().trim();
+        if (raw === "") return 0;
+        const n = Number(raw);
+        if (!Number.isFinite(n) || n < 0) return 0;
+        return n;
+      }
+
+      function formatMoney(val) {
+        const curr = $("currency").value || "NONE";
+        const sym = CURRENCY_SYMBOLS[curr] || "";
+        const absRounded = Math.round(Math.abs(val));
+        const sign = val < 0 ? "-" : "";
+        return sign + sym + absRounded.toLocaleString("en-US");
+      }
+
+      function showToast(msg) {
+        const el = $("toast");
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(el._timer);
+        el._timer = setTimeout(() => el.classList.remove("show"), 2600);
+      }
+
+      function detectInitialLang() {
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const qLang = (params.get("lang") || "").toLowerCase().slice(0, 2);
+          if (SUPPORTED_LANGS.includes(qLang)) {
+            $("langSelect").value = qLang;
+            return qLang;
+          }
+        } catch (_) {}
+
+        const saved = localStorage.getItem(STORAGE_KEY_LANG);
+        if (saved && SUPPORTED_LANGS.includes(saved)) {
+          $("langSelect").value = saved;
+          return saved;
+        }
+        $("langSelect").value = "AUTO";
+        const nav = (navigator.language || "en").toLowerCase().slice(0, 2);
+        return SUPPORTED_LANGS.includes(nav) ? nav : "en";
+      }
+
+      function updateLanguage(mode) {
+        if (mode === "AUTO") {
+          localStorage.setItem(STORAGE_KEY_LANG, "AUTO");
+          const nav = (navigator.language || "en").toLowerCase().slice(0, 2);
+          currentLang = SUPPORTED_LANGS.includes(nav) ? nav : "en";
+        } else if (SUPPORTED_LANGS.includes(mode)) {
+          localStorage.setItem(STORAGE_KEY_LANG, mode);
+          currentLang = mode;
+        }
+
+        document.documentElement.lang = currentLang;
+        document.documentElement.dir = "ltr";
+        document.title = t("page_title");
+        const metaDesc = document.querySelector('meta[name="description"]');
+        if (metaDesc) metaDesc.setAttribute("content", t("meta_desc"));
+
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const key = el.getAttribute("data-i18n");
+          if (key) el.textContent = t(key);
+        });
+        document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+          const key = el.getAttribute("data-i18n-placeholder");
+          if (key) el.setAttribute("placeholder", t(key));
+        });
+
+        renderSavedPatterns();
+        calculateAndRender();
+      }
+
+      function getFormState() {
+        const state = {};
+        FIELD_IDS.forEach((id) => { state[id] = $(id).value; });
+        return state;
+      }
+
+      function applyFormState(state) {
+        if (!state || typeof state !== "object") return;
+        const resolved = Object.assign({}, state);
+        if (resolved.nameKey) {
+          resolved.itemName = t(resolved.nameKey);
+          delete resolved.nameKey;
+        }
+        FIELD_IDS.forEach((id) => {
+          if (resolved[id] !== undefined) $(id).value = resolved[id];
+        });
+        saveCurrentState();
+        calculateAndRender();
+      }
+
+      function saveCurrentState() {
+        try {
+          localStorage.setItem(STORAGE_KEY_STATE, JSON.stringify(getFormState()));
+        } catch (_) {}
+      }
+
+      function loadCurrentState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY_STATE);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object") {
+            FIELD_IDS.forEach((id) => {
+              if (parsed[id] !== undefined) $(id).value = parsed[id];
+            });
+          }
+        } catch (_) {}
+      }
+
+      function renderChart(pointsA, pointsB, years) {
+        const svg = $("costChart");
+        const W = 680, H = 280;
+        const padL = 74, padR = 24, padT = 20, padB = 40;
+        const chartW = W - padL - padR;
+        const chartH = H - padT - padB;
+
+        const allVals = pointsA.concat(pointsB, [0]);
+        let maxVal = Math.max(...allVals);
+        let minVal = Math.min(...allVals);
+        if (maxVal === minVal) maxVal = minVal + 1000;
+        const range = maxVal - minVal;
+        const yMax = maxVal + range * 0.08;
+        const yMin = minVal < 0 ? minVal - range * 0.05 : 0;
+        const yRange = yMax - yMin || 1;
+
+        const xPos = (y) => padL + (y / years) * chartW;
+        const yPos = (v) => padT + chartH - ((v - yMin) / yRange) * chartH;
+
+        let html = "";
+        const ticks = 4;
+        for (let i = 0; i <= ticks; i++) {
+          const v = yMin + (yRange * i) / ticks;
+          const y = yPos(v);
+          html += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="#e2e8f0" stroke-width="1"/>`;
+          html += `<text x="${padL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="11" fill="#64748b">${formatMoney(v)}</text>`;
+        }
+
+        const xStep = years <= 8 ? 1 : 2;
+        for (let y = 0; y <= years; y += xStep) {
+          const x = xPos(y);
+          html += `<text x="${x.toFixed(1)}" y="${H - 16}" text-anchor="middle" font-size="11" fill="#64748b">${y}</text>`;
+        }
+        if (years % xStep !== 0) {
+          html += `<text x="${xPos(years).toFixed(1)}" y="${H - 16}" text-anchor="middle" font-size="11" fill="#64748b">${years}</text>`;
+        }
+
+        const pathA = pointsA.map((v, i) => `${i === 0 ? "M" : "L"}${xPos(i).toFixed(1)},${yPos(v).toFixed(1)}`).join(" ");
+        const pathB = pointsB.map((v, i) => `${i === 0 ? "M" : "L"}${xPos(i).toFixed(1)},${yPos(v).toFixed(1)}`).join(" ");
+
+        html += `<path d="${pathA}" fill="none" stroke="#d97706" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`;
+        html += `<path d="${pathB}" fill="none" stroke="#059669" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`;
+
+        pointsA.forEach((v, i) => {
+          html += `<circle cx="${xPos(i).toFixed(1)}" cy="${yPos(v).toFixed(1)}" r="3.5" fill="#d97706"/>`;
+        });
+        pointsB.forEach((v, i) => {
+          html += `<circle cx="${xPos(i).toFixed(1)}" cy="${yPos(v).toFixed(1)}" r="3.5" fill="#059669"/>`;
+        });
+
+        svg.innerHTML = html;
+      }
+
+      function calculateAndRender() {
+        let years = Math.round(numVal("years"));
+        if (!years || years < 1) years = 1;
+        if (years > 15) years = 15;
+
+        const aInit = numVal("aRepairCost") + numVal("aDowntimeCost");
+        const aRun = numVal("aAnnualCost") + numVal("aExtraRepair");
+        const aSalv = numVal("aSalvage");
+
+        const bInit = numVal("bBuyCost") + numVal("bDisposalCost") - numVal("bDiscount");
+        const bRun = numVal("bAnnualCost");
+        const bSalv = numVal("bSalvage");
+
+        const pointsA = [aInit];
+        const pointsB = [bInit];
+        for (let y = 1; y <= years; y++) {
+          let cumA = aInit + aRun * y;
+          let cumB = bInit + bRun * y;
+          if (y === years) {
+            cumA -= aSalv;
+            cumB -= bSalv;
+          }
+          pointsA.push(cumA);
+          pointsB.push(cumB);
+        }
+
+        const totalA = pointsA[years];
+        const totalB = pointsB[years];
+        const diffAB = totalA - totalB; // positive means B (replace) is cheaper
+        const absDiff = Math.abs(diffAB);
+        const monthlySaved = absDiff / (years * 12);
+
+        // First crossover detection guard
+        let breakevenText = "";
+        const initDiff = pointsA[0] - pointsB[0];
+        if (initDiff >= 0) {
+          breakevenText = t("breakeven_immediate");
+        } else {
+          let crossMonths = null;
+          for (let y = 1; y <= years; y++) {
+            const prevD = pointsA[y - 1] - pointsB[y - 1];
+            const currD = pointsA[y] - pointsB[y];
+            if (prevD < 0 && currD >= 0) {
+              const step = currD - prevD;
+              const frac = step > 0 ? (-prevD / step) : 0;
+              crossMonths = Math.max(1, Math.round((y - 1 + frac) * 12));
+              break;
+            }
+          }
+          if (crossMonths !== null) {
+            const by = Math.floor(crossMonths / 12);
+            const bm = crossMonths % 12;
+            breakevenText = t("breakeven_at", { y: by, m: bm, totalM: crossMonths });
+          } else {
+            breakevenText = t("breakeven_none", { years });
+          }
+        }
+
+        const verdictBox = $("verdictBox");
+        verdictBox.className = "verdict-box";
+        let verdictStr = "";
+        if (diffAB > 0.5) {
+          verdictBox.classList.add("win-b");
+          verdictStr = t("verdict_b_win", { diff: formatMoney(absDiff) });
+          $("verdictMonthly").textContent = t("verdict_monthly", { monthly: formatMoney(monthlySaved) });
+        } else if (diffAB < -0.5) {
+          verdictBox.classList.add("win-a");
+          verdictStr = t("verdict_a_win", { diff: formatMoney(absDiff) });
+          $("verdictMonthly").textContent = t("verdict_monthly", { monthly: formatMoney(monthlySaved) });
+        } else {
+          verdictBox.classList.add("win-tie");
+          verdictStr = t("verdict_tie");
+          $("verdictMonthly").textContent = "";
+        }
+
+        $("verdictBadge").textContent = verdictStr;
+        $("breakevenText").textContent = breakevenText;
+        $("kpiATotal").textContent = formatMoney(totalA);
+        $("kpiBTotal").textContent = formatMoney(totalB);
+        $("kpiDiff").textContent = formatMoney(absDiff);
+
+        // Print metadata
+        $("printTitle").textContent = t("print_sheet_title");
+        $("printDate").textContent = t("print_date_label") + new Date().toLocaleDateString(currentLang);
+        const itemName = $("itemName").value.trim();
+        $("printItemName").textContent = itemName ? (t("print_item_label") + itemName) : "";
+        const memo = $("decisionMemo").value.trim();
+        $("printMemoText").textContent = memo || "-";
+        $("printMemoBox").style.display = memo ? "" : "none";
+
+        // Table
+        const tbody = $("compareTableBody");
+        let rowsHtml = "";
+        for (let y = 1; y <= years; y++) {
+          const d = pointsA[y] - pointsB[y];
+          let pill = `<span class="winner-pill tie">${t("win_tie_pill")}</span>`;
+          if (d > 0.5) pill = `<span class="winner-pill b">${t("win_b_pill")}</span>`;
+          else if (d < -0.5) pill = `<span class="winner-pill a">${t("win_a_pill")}</span>`;
+          rowsHtml += `<tr>
+            <td>${t("year_unit", { y })}</td>
+            <td>${formatMoney(pointsA[y])}</td>
+            <td>${formatMoney(pointsB[y])}</td>
+            <td>${formatMoney(d)}</td>
+            <td>${pill}</td>
+          </tr>`;
+        }
+        tbody.innerHTML = rowsHtml;
+
+        renderChart(pointsA, pointsB, years);
+
+        const lines = [
+          t("copy_header"),
+          itemName ? t("copy_item", { v: itemName }) : "",
+          t("copy_period", { y: years }),
+          t("copy_a", { v: formatMoney(totalA) }),
+          t("copy_b", { v: formatMoney(totalB) }),
+          t("copy_verdict", { v: verdictStr + ($("verdictMonthly").textContent ? " " + $("verdictMonthly").textContent : "") }),
+          t("copy_breakeven", { v: breakevenText }),
+          memo ? t("copy_memo", { v: memo }) : ""
+        ].filter(Boolean);
+        lastSummaryText = lines.join("\n");
+      }
+
+      function getSavedPatterns() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY_SAVED);
+          const arr = JSON.parse(raw || "[]");
+          return Array.isArray(arr) ? arr : [];
+        } catch (_) {
+          return [];
+        }
+      }
+
+      function renderSavedPatterns() {
+        const list = $("savedList");
+        const patterns = getSavedPatterns();
+        if (!patterns.length) {
+          list.innerHTML = `<div class="field-hint">${t("saved_empty")}</div>`;
+          return;
+        }
+        list.innerHTML = patterns.map((p, idx) => `
+          <div class="saved-item">
+            <div class="saved-info">
+              <strong>${escapeHtml(p.name)}</strong>
+              <div class="saved-meta">${escapeHtml(p.date || "")}</div>
+            </div>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="btn btn-outline btn-sm" data-load-idx="${idx}">${t("btn_load")}</button>
+              <button type="button" class="btn btn-danger-outline btn-sm" data-del-idx="${idx}">${t("btn_delete")}</button>
+            </div>
+          </div>
+        `).join("");
+
+        list.querySelectorAll("[data-load-idx]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const idx = Number(btn.getAttribute("data-load-idx"));
+            const arr = getSavedPatterns();
+            if (arr[idx]) {
+              applyFormState(arr[idx].state);
+              showToast(t("toast_loaded"));
+            }
+          });
+        });
+
+        list.querySelectorAll("[data-del-idx]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const idx = Number(btn.getAttribute("data-del-idx"));
+            const arr = getSavedPatterns();
+            arr.splice(idx, 1);
+            localStorage.setItem(STORAGE_KEY_SAVED, JSON.stringify(arr));
+            renderSavedPatterns();
+            showToast(t("toast_deleted"));
+          });
+        });
+      }
+
+      function escapeHtml(s) {
+        return String(s).replace(/[&<>"']/g, (c) => ({
+          "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+        }[c]));
+      }
+
+      async function shareTool() {
+        const url = window.location.href.split("?")[0] + "?lang=" + currentLang;
+        const shareData = { title: t("share_title"), text: t("share_text"), url };
+        if (navigator.share) {
+          try {
+            await navigator.share(shareData);
+            return;
+          } catch (_) {}
+        }
+        try {
+          await navigator.clipboard.writeText(url);
+        } catch (_) {
+          const ta = document.createElement("textarea");
+          ta.value = url;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+        }
+        showToast(t("toast_shared"));
+      }
+
+      function init() {
+        currentLang = detectInitialLang();
+        loadCurrentState();
+
+        FIELD_IDS.forEach((id) => {
+          const el = $(id);
+          if (!el) return;
+          el.addEventListener("input", () => {
+            saveCurrentState();
+            calculateAndRender();
+          });
+          el.addEventListener("change", () => {
+            saveCurrentState();
+            calculateAndRender();
+          });
+          if (el.type === "number") {
+            el.addEventListener("focus", () => el.select());
+          }
+        });
+
+        $("langSelect").addEventListener("change", (e) => {
+          updateLanguage(e.target.value);
+        });
+
+        document.querySelectorAll("[data-preset]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const p = PRESETS[btn.getAttribute("data-preset")];
+            if (p) {
+              applyFormState(p);
+              showToast(t("toast_preset"));
+            }
+          });
+        });
+
+        $("sampleBtn").addEventListener("click", () => {
+          applyFormState(PRESETS.factory_ac);
+          showToast(t("toast_preset"));
+        });
+
+        $("clearBtn").addEventListener("click", () => {
+          lastBackupBeforeClear = getFormState();
+          FIELD_IDS.forEach((id) => {
+            if (id === "years") $(id).value = "5";
+            else if (id === "currency") $(id).value = "JPY";
+            else $(id).value = "";
+          });
+          saveCurrentState();
+          calculateAndRender();
+          $("undoBar").classList.add("show");
+          clearTimeout(undoTimer);
+          undoTimer = setTimeout(() => $("undoBar").classList.remove("show"), 10000);
+          showToast(t("toast_cleared"));
+        });
+
+        $("undoBtn").addEventListener("click", () => {
+          if (lastBackupBeforeClear) {
+            applyFormState(lastBackupBeforeClear);
+            $("undoBar").classList.remove("show");
+            showToast(t("toast_restored"));
+          }
+        });
+
+        $("printBtn").addEventListener("click", () => {
+          calculateAndRender();
+          window.print();
+        });
+
+        $("copyBtn").addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(lastSummaryText);
+          } catch (_) {
+            const ta = document.createElement("textarea");
+            ta.value = lastSummaryText;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+          }
+          showToast(t("toast_copied"));
+        });
+
+        $("savePatternBtn").addEventListener("click", () => {
+          const name = $("saveNameInput").value.trim() || $("itemName").value.trim();
+          if (!name) {
+            showToast(t("toast_need_name"));
+            $("saveNameInput").focus();
+            return;
+          }
+          const arr = getSavedPatterns();
+          arr.unshift({
+            name,
+            date: new Date().toLocaleDateString(currentLang),
+            state: getFormState()
+          });
+          localStorage.setItem(STORAGE_KEY_SAVED, JSON.stringify(arr.slice(0, 30)));
+          $("saveNameInput").value = "";
+          renderSavedPatterns();
+          showToast(t("toast_saved"));
+        });
+
+        $("shareHeaderBtn").addEventListener("click", shareTool);
+        $("shareResultBtn").addEventListener("click", shareTool);
+
+        updateLanguage($("langSelect").value === "AUTO" ? "AUTO" : currentLang);
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
